@@ -52,7 +52,7 @@ watch(() => mode.value, (mode) => {
                     <h1 v-if="mode === 'edit'">{{ t("health.title.logAntiparasitic") }}</h1>
                     <h1 v-else class="font-medium">{{ selectedPet!.name }} · {{
                         t("health.antiparasitics.form.viewTitle")
-                        }}
+                    }}
                     </h1>
                     <Button v-if="selectedAntiparasiticLog" action="delete"
                         :aria-label="t('health.cta.deleteAntiparasitic')" @click="handleDelete" />
@@ -88,7 +88,7 @@ watch(() => mode.value, (mode) => {
                         <Input v-if="selectedAntiparasiticLog?.notes || mode === 'edit'" v-model="formData.notes"
                             :id="notes.id" :label="t(notes.label)" :type="notes.type"
                             :placeholder="t(notes.placeholder)" />
-                        <ButtonArea v-model="mode" :loading="loading" :selectedCare="(selectedAntiparasiticLog)"
+                        <ButtonArea v-model="mode" :loading="loading" :selectedCare="selectedAntiparasiticLog"
                             :customCta="t('health.cta.logTreatment')" />
                     </div>
                 </form>
