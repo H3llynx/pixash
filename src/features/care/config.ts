@@ -110,9 +110,9 @@ export const LUMP_STATUS = [
 ] as const;
 
 export const LUMP_STATE = [
-    { id: "unknown", label: "health.lumps.form.state.unknown", rgb: "var(--color-text-softer)", rgba: "rgba(176, 204, 214, 0.5)", border: "var(--color-border)" },
+    { id: "unknown", label: "health.lumps.form.state.unknown", rgb: "var(--color-text-softer)", rgba: "var(--color-border-light)", border: "var(--color-text)" },
     { id: "malignant", label: "health.lumps.form.state.malignant", rgb: "var(--color-error-text)", rgba: "var(--color-error-rgba)", border: "var(--color-error-border)" },
-    { id: "benign", label: "health.lumps.form.state.benign", rgb: "rgb(47, 187, 138)", rgba: "rgba(47, 187, 138, 0.1)", border: "rgb(29, 165, 117)" },
+    { id: "benign", label: "health.lumps.form.state.benign", rgb: "var(--color-success-text)", rgba: "rgba(85, 149, 40, 0.2)", border: "var(--color-success-border)" },
 ] as const;
 
 export const LUMP_RESULT = [

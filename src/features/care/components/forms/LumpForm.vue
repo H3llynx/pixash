@@ -60,7 +60,7 @@ watch(() => selectedLump.value, (lump) => {
                     <h1 v-if="mode === 'edit'">{{ t("health.lumps.form.heading") }}</h1>
                     <div v-else class="flex gap-1 w-full">
                         <h1 class="font-medium">{{ selectedPet!.name }} · {{ selectedLump!.title
-                            }}
+                        }}
                         </h1>
                         <span v-if="selectedLump!.state !== 'unknown'" class="lump-state tag ml-auto my-0.25" :style="{
                             '--bg-color': LUMP_STATE.find(s => s.id === selectedLump!.state)?.rgba,
@@ -104,7 +104,7 @@ watch(() => selectedLump.value, (lump) => {
                                 :label="t(option.label)" :type="state.type" />
                         </div>
                     </Selector>
-                    <div class="default-padding mt-1">
+                    <div class="default-padding mt-1 flex flex-col">
                         <ButtonArea v-model="mode" :loading="loading" :selectedCare="selectedLump"
                             :customCta="t('health.cta.saveLump')" />
                     </div>

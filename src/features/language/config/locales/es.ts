@@ -530,7 +530,7 @@ export default {
                     monitoring: "En observación",
                     checked: "Revisado",
                     pending: "En análisis",
-                    removed: "Extirpado",
+                    removed: "Extirpada",
                 },
                 state: {
                     label: "Naturaleza",

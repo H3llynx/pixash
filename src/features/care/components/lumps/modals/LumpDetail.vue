@@ -25,6 +25,15 @@ const status = computed(() => {
     if (!checkedLump.value) return null;
     return isLumpRemoved(checkedLump.value.id) ? "removed" : getLatestLumpCheckValue(selectedLumpChecks.value, "status");
 });
+const getStateStyle = computed(() => {
+    const state = checkedLump.value?.state;
+    const color = LUMP_STATE.find(s => s.id === state);
+    return {
+        '--bg-color': state === 'malignant' ? color?.rgba : color?.border,
+        '--text-color': state === 'malignant' ? color?.rgb : 'var(--color-black)',
+        '--border-color': color?.border,
+    };
+});
 const location = computed(() => {
     if (!checkedLump.value || !pet.value) return "";
     const region = getNearestBodyRegion(pet.value.species as "dog" | "cat", checkedLump.value.location.x, checkedLump.value.location.y);
@@ -88,12 +97,8 @@ const openLightbox = (pictures: string[], index = 0) => {
                         :style="{ backgroundColor: LUMP_STATUS.find(s => s.id === status)?.rgb }">
                         {{t(LUMP_STATUS.find(s => s.id === status)!.label)}}
                     </span>
-                    <span v-if="checkedLump.state !== 'unknown'"
-                        class="lump-state tag filter-blur flex gap-[5px] ml-auto" :style="{
-                            '--bg-color': LUMP_STATE.find(s => s.id === checkedLump!.state)?.rgba,
-                            '--text-color': LUMP_STATE.find(s => s.id === checkedLump!.state)?.rgb,
-                            '--border-color': LUMP_STATE.find(s => s.id === checkedLump!.state)?.border
-                        }">
+                    <span v-if="checkedLump.state !== 'unknown'" :style="getStateStyle"
+                        class="lump-state tag filter-blur flex gap-[5px]">
                         <TriangleAlert v-if="checkedLump.state === 'malignant'" :size="16" />
                         {{t(LUMP_STATE.find(s => s.id === checkedLump!.state)!.label)}}
                     </span>
@@ -113,7 +118,7 @@ const openLightbox = (pictures: string[], index = 0) => {
                         mm</span>
                     <span class="block text-xs tracking-wide uppercase text-text-secondary">{{
                         t("health.lumps.sinceFirstMeasured")
-                        }}
+                    }}
                     </span>
                 </div>
                 <div>
