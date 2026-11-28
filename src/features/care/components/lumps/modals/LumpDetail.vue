@@ -90,8 +90,8 @@ const openLightbox = (pictures: string[], index = 0) => {
                     {{
                         checkedLump?.title }}
                 </h2>
-                <div class="flex items-center gap-0.5 relative">
-                    <span class="inline-flex bg-bg  shadow-lg text-xs rounded-full py-[5px] px-0.5">📍
+                <div class="flex items-center gap-0.5 relative flex-wrap">
+                    <span class="bg-bg shadow-lg tag px-0.5">📍
                         {{ location }}</span>
                     <span class="rounded-full text-[0.7rem] px-0.5 py-0.25 tracking-wide uppercase font-medium text-bg"
                         :style="{ backgroundColor: LUMP_STATUS.find(s => s.id === status)?.rgb }">
