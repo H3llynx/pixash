@@ -4,7 +4,7 @@ import { i18n } from "../language/config/i18n";
 import { catBodyRegions, dogBodyRegions, SPECIES } from "../pets/config";
 import type { PetExtended } from "../pets/types";
 import { ANTIPARASITE_TYPES, LOG_SUBTYPES, MED_FREQUENCY, PARASITES, TREATMENTCOLORS, VACCINE_TYPES } from "./config";
-import type { AntiparasiteLogExtended, AntiparasiteTypes, BodyRegion, LogExtended, LumpCheckExtended, MedicineDb, OtherLogExtended, TreatmentExtended, VaccineExtended, VaccineTypes, VetExtended, VisitExtended, WeightLogExtended } from "./types";
+import type { AntiparasiteLogExtended, AntiparasiteTypes, BodyRegion, LogExtended, LumpCheckExtended, LumpExtended, MedicineDb, OtherLogExtended, TreatmentExtended, VaccineExtended, VaccineTypes, VetExtended, VisitExtended, WeightLogExtended } from "./types";
 
 export const getVaccineTypes = (species: typeof SPECIES[number]["id"] | "default") => {
     if (!species) return;
@@ -159,6 +159,14 @@ export const getNearestBodyRegion = (
         if (d < bestDist) { bestDist = d; nearest = r; }
     }
     return nearest;
+};
+
+export const getRegionLabel = (id: string, lump: LumpExtended) => {
+    const t = i18n.global.t;
+    return t(`health.lumps.form.bodyRegions.${id}`, {
+        side: t(`health.lumps.form.sides.${lump.location.side}`),
+        sideF: t(`health.lumps.form.sidesFeminine.${lump.location.side}`),
+    })
 };
 
 export const getLatestLumpCheckValue = <K extends keyof LumpCheckExtended>(

@@ -7,7 +7,7 @@ import { usePets } from '../../../pets/composables/usePets.ts';
 import { useLumpCheck } from '../../composables/useLumpCheck.ts';
 import { LUMP_STATE, LUMP_STATUS } from '../../config.ts';
 import type { LumpExtended } from '../../types';
-import { fromMm, getLatestLumpCheckValue, getNearestBodyRegion } from '../../utils.ts';
+import { fromMm, getLatestLumpCheckValue, getNearestBodyRegion, getRegionLabel } from '../../utils.ts';
 
 const { pets } = usePets();
 const { getSizeTrend, openModal, lumpChecks, isLumpRemoved } = useLumpCheck();
@@ -22,7 +22,7 @@ const size = computed(() => getLatestLumpCheckValue(checks.value, "size"));
 const picture = computed(() => getLatestLumpCheckValue(checks.value, "pictures")?.at(-1));
 const location = computed(() => {
     const region = getNearestBodyRegion(pet.value?.species as "dog" | "cat", props.lump.location.x, props.lump.location.y);
-    return t(`health.lumps.form.bodyRegions.${region.id}.${props.lump.location.side}`);
+    return getRegionLabel(region.id, props.lump);
 });
 const lastChecked = computed(() => getLatestLumpCheckValue(checks.value, "date"));
 const trend = computed(() => getSizeTrend(props.lump.id));
@@ -40,7 +40,7 @@ const trend = computed(() => getSizeTrend(props.lump.id));
                 <h4>{{ lump.title }}</h4>
                 <span v-if="size" class="text-text-secondary text-xs shrink-0">{{ fromMm(Number(size.valueMm),
                     size.displayUnit)
-                    }} {{ size.displayUnit }}</span>
+                }} {{ size.displayUnit }}</span>
             </div>
             <span class="text-text-secondary text-xs font-medium inline-flex">
                 {{ location }} · {{ t('common.text.lastChecked', { date: tsToDate(lastChecked, "dateShort") })

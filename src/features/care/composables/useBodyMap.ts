@@ -6,7 +6,9 @@ import { getNearestBodyRegion } from "../utils.ts";
 
 const DRAG_THRESHOLD = 6;
 const MIN_ZOOM = 1;
-const MAX_ZOOM = 2.5;
+const MAX_ZOOM = 3;
+const PIN_RADIUS = 14;
+const PIN_STROKE = 3;
 
 export const useBodyMap = (model: Ref<LumpPosition>, readonly: Ref<boolean>) => {
     const { selectedLump, selectedPet } = usePets();
@@ -40,6 +42,12 @@ export const useBodyMap = (model: Ref<LumpPosition>, readonly: Ref<boolean>) => 
             transform: `translate(${pan.x}px, ${pan.y}px) scale(${currentZoom.value}) scaleX(${flipX})`,
         };
     });
+
+    const regionLabel = (id: string) =>
+        t(`health.lumps.form.bodyRegions.${id}`, {
+            side: t(`health.lumps.form.sides.${model.value.side}`),
+            sideF: t(`health.lumps.form.sidesFeminine.${model.value.side}`),
+        });
 
     const canZoomIn = computed(() => currentZoom.value < MAX_ZOOM);
     const canZoomOut = computed(() => currentZoom.value > MIN_ZOOM);
@@ -109,11 +117,17 @@ export const useBodyMap = (model: Ref<LumpPosition>, readonly: Ref<boolean>) => 
         clampPan();
     };
 
+    const sizePin = () => {
+        if (!pin.value) return;
+        pin.value.setAttribute("r", String(PIN_RADIUS / currentZoom.value));
+        pin.value.setAttribute("stroke-width", String(PIN_STROKE / currentZoom.value));
+    };
+
     const placePin = (x: number, y: number) => {
         if (!pin.value || !selectedPet.value) return;
         pin.value.setAttribute("cx", String(x));
         pin.value.setAttribute("cy", String(y));
-        pin.value.setAttribute("r", "14");
+        sizePin();
         lastNearest = getNearestBodyRegion(selectedPet.value.species as "dog" | "cat", x, y);
         model.value.x = x;
         model.value.y = y;
@@ -130,7 +144,7 @@ export const useBodyMap = (model: Ref<LumpPosition>, readonly: Ref<boolean>) => 
             locationText.value = t("health.lumps.form.bodyRegions.instructions");
             return;
         }
-        locationText.value = `📍 ${t(`health.lumps.form.bodyRegions.${lastNearest.id}.${model.value.side}`)}`;
+        locationText.value = `📍 ${regionLabel(lastNearest.id)}`;
     };
 
     const getReadoutStyle = () => {
@@ -139,6 +153,8 @@ export const useBodyMap = (model: Ref<LumpPosition>, readonly: Ref<boolean>) => 
             "text-text-secondary": locationText.value === t("health.lumps.form.bodyRegions.instructions")
         }
     };
+
+    watch(currentZoom, sizePin);
 
     watch(() => currentZoom.value, () => {
         if (currentZoom.value <= 1.01
@@ -179,6 +195,7 @@ export const useBodyMap = (model: Ref<LumpPosition>, readonly: Ref<boolean>) => 
         onPointerDown,
         onPointerMove,
         onPointerUp,
+        regionLabel,
         getReadoutStyle,
     }
 }

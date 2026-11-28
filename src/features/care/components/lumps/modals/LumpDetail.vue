@@ -10,7 +10,7 @@ import { usePets } from '../../../../pets/composables/usePets.ts';
 import { useLumpCheck } from '../../../composables/useLumpCheck.ts';
 import { LUMP_STATE, LUMP_STATUS } from '../../../config.ts';
 import type { LumpCheckExtended } from '../../../types.ts';
-import { fromMm, getLatestLumpCheckValue, getNearestBodyRegion } from '../../../utils.ts';
+import { fromMm, getLatestLumpCheckValue, getNearestBodyRegion, getRegionLabel } from '../../../utils.ts';
 
 const { pets, selectLump, savingLogIds } = usePets();
 const { selectedLumpChecks, selectedCheck, isViewModalOpen, openModal, checkedLump, deleteCheck, closeModal, isLumpRemoved, getSizeProgression } = useLumpCheck();
@@ -37,7 +37,7 @@ const getStateStyle = computed(() => {
 const location = computed(() => {
     if (!checkedLump.value || !pet.value) return "";
     const region = getNearestBodyRegion(pet.value.species as "dog" | "cat", checkedLump.value.location.x, checkedLump.value.location.y);
-    return t(`health.lumps.form.bodyRegions.${region.id}.${checkedLump.value.location.side}`);
+    return getRegionLabel(region.id, checkedLump.value);
 });
 const progression = computed(() => {
     if (!checkedLump.value) return null;
