@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from '@lucide/vue';
 import { inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { usePets } from '../../../pets/composables/usePets';
@@ -16,6 +17,8 @@ const {
     wrapperStyle,
     pin,
     locationText,
+    canZoomIn,
+    canZoomOut,
     zoom,
     placePin,
     select,
@@ -23,6 +26,7 @@ const {
     onPointerDown,
     onPointerMove,
     onPointerUp,
+    panBy,
     isDragging,
     currentZoom,
     containerRef
@@ -93,9 +97,35 @@ watch(() => model.value, (newValue) => {
                     </g>
                 </svg>
             </div>
-            <div class="absolute bottom-0.5 right-0.5 flex flex-col gap-0.25" @pointerdown.stop>
-                <button type="button" class="zoom-btn" @click="zoom(1.3)">+</button>
-                <button type="button" class="zoom-btn" @click="zoom(0.77)">−</button>
+            <div class="absolute bottom-0.5 right-0.5 flex flex-col gap-0.25" role="group"
+                :aria-label="t('health.lumps.form.bodyMapControls.zoomLabel')" @pointerdown.stop>
+                <button type="button" class="controls-btn bg-border"
+                    :aria-label="t('health.lumps.form.bodyMapControls.zoomIn')" :disabled="!canZoomIn"
+                    @click="zoom(1.3)">+</button>
+                <button type="button" class="controls-btn bg-border"
+                    :aria-label="t('health.lumps.form.bodyMapControls.zoomOut')" :disabled="!canZoomOut"
+                    @click="zoom(0.77)">−</button>
+            </div>
+            <div v-if="currentZoom > 1.1" class="grid grid-cols-3 absolute bottom-0.5 left-0.5 gap-[3px] items-center"
+                role="group" :aria-label="t('health.lumps.form.bodyMapControls.panLabel')" @pointerdown.stop>
+                <button type="button" class="controls-btn bg-border-light border border-border filter-blur"
+                    :aria-label="t('health.lumps.form.bodyMapControls.panLeft')" @click="panBy(30, 0)">
+                    <ChevronLeft :size="16" />
+                </button>
+                <div class="flex flex-col gap-1.5">
+                    <button type="button" class="controls-btn bg-border-light border border-border filter-blur"
+                        :aria-label="t('health.lumps.form.bodyMapControls.panUp')" @click="panBy(0, 30)">
+                        <ChevronUp :size="16" />
+                    </button>
+                    <button type="button" class="controls-btn bg-border-light border border-border filter-blur"
+                        :aria-label="t('health.lumps.form.bodyMapControls.panDown')" @click="panBy(0, -30)">
+                        <ChevronDown :size="16" />
+                    </button>
+                </div>
+                <button type="button" class="controls-btn bg-border-light border border-border filter-blur"
+                    :aria-label="t('health.lumps.form.bodyMapControls.panRight')" @click="panBy(-30, 0)">
+                    <ChevronRight :size="16" />
+                </button>
             </div>
         </div>
         <p :class="getReadoutStyle()" id="locationReadout">{{ locationText }}</p>
@@ -116,11 +146,18 @@ watch(() => model.value, (newValue) => {
     }
 }
 
-.zoom-btn {
+.controls-btn {
     width: 1.75rem;
     aspect-ratio: 1/1;
     border-radius: 8px;
-    background: var(--color-border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
 }
 
 .lump-marker:focus-visible circle {

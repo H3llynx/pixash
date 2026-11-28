@@ -5,6 +5,8 @@ import type { BodyRegion, LumpPosition } from "../types.ts";
 import { getNearestBodyRegion } from "../utils.ts";
 
 const DRAG_THRESHOLD = 6;
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 2.5;
 
 export const useBodyMap = (model: Ref<LumpPosition>, readonly: Ref<boolean>) => {
     const { selectedLump, selectedPet } = usePets();
@@ -38,6 +40,9 @@ export const useBodyMap = (model: Ref<LumpPosition>, readonly: Ref<boolean>) => 
             transform: `translate(${pan.x}px, ${pan.y}px) scale(${currentZoom.value}) scaleX(${flipX})`,
         };
     });
+
+    const canZoomIn = computed(() => currentZoom.value < MAX_ZOOM);
+    const canZoomOut = computed(() => currentZoom.value > MIN_ZOOM);
 
     const clampPan = () => {
         if (!containerRef.value || currentZoom.value <= 1) {
@@ -93,7 +98,15 @@ export const useBodyMap = (model: Ref<LumpPosition>, readonly: Ref<boolean>) => 
     };
 
     const zoom = (factor: number) => {
-        currentZoom.value = Math.min(2.5, Math.max(1, currentZoom.value * factor));
+        const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, currentZoom.value * factor));
+        currentZoom.value = next < 1.01 ? MIN_ZOOM : next;
+        clampPan();
+    };
+
+    const panBy = (dx: number, dy: number) => {
+        pan.x += dx;
+        pan.y += dy;
+        clampPan();
     };
 
     const placePin = (x: number, y: number) => {
@@ -157,7 +170,10 @@ export const useBodyMap = (model: Ref<LumpPosition>, readonly: Ref<boolean>) => 
         pin,
         locationText,
         isDragging,
+        canZoomIn,
+        canZoomOut,
         zoom,
+        panBy,
         placePin,
         select,
         onPointerDown,

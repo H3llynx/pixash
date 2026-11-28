@@ -538,6 +538,16 @@ export default {
                     benign: "Benign",
                     unknown: "Unknown",
                 },
+                bodyMapControls: {
+                    zoomLabel: "Zoom controls",
+                    zoomIn: "Zoom in",
+                    zoomOut: "Zoom out",
+                    panLabel: "Pan controls",
+                    panLeft: "Pan left",
+                    panUp: "Pan up",
+                    panDown: "Pan down",
+                    panRight: "Pan right"
+                },
                 bodyRegions: {
                     instructions: "Select a spot on the diagram",
                     snout: { left: "Left snout", right: "Right snout" },

@@ -538,6 +538,16 @@ export default {
                     benign: "Benigna",
                     unknown: "Sin determinar",
                 },
+                bodyMapControls: {
+                    zoomLabel: "Controles de zoom",
+                    zoomIn: "Acercar",
+                    zoomOut: "Alejar",
+                    panLabel: "Controles de desplazamiento",
+                    panLeft: "Desplazar a la izquierda",
+                    panUp: "Desplazar hacia arriba",
+                    panDown: "Desplazar hacia abajo",
+                    panRight: "Desplazar a la derecha"
+                },
                 bodyRegions: {
                     instructions: "Selecciona un punto en la imagen",
                     snout: { left: "Hocico izquierdo", right: "Hocico derecho" },

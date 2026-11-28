@@ -62,7 +62,7 @@ export const useLumpForm = () => {
                 show({
                     type: "success",
                     title: t("toast.success.title.generic"),
-                    message: t("toast.success.message.lumpAdded"),
+                    message: t("toast.success.message.lumpAdded", { name: selectedPet.value.name }),
                 });
                 reset();
                 isAddingCare.lump = false;

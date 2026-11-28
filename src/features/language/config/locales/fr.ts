@@ -537,6 +537,16 @@ export default {
                     benign: "Bénigne",
                     unknown: "Indéterminée",
                 },
+                bodyMapControls: {
+                    zoomLabel: "Commandes de zoom",
+                    zoomIn: "Zoom avant",
+                    zoomOut: "Zoom arrière",
+                    panLabel: "Commandes de déplacement",
+                    panLeft: "Déplacer vers la gauche",
+                    panUp: "Déplacer vers le haut",
+                    panDown: "Déplacer vers le bas",
+                    panRight: "Déplacer vers la droite"
+                },
                 bodyRegions: {
                     instructions: "Sélectionnez un emplacement sur le schéma",
                     snout: { left: "Museau gauche", right: "Museau droit" },
