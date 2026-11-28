@@ -13,6 +13,7 @@ const props = withDefaults(defineProps<{
 
 const { activate, deactivate } = useFocusTrap(menuRef, {
     allowOutsideClick: false,
+    returnFocusOnDeactivate: false
 });
 
 watch(() => visible.value, (visible) => {
