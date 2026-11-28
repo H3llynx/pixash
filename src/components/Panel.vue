@@ -21,10 +21,10 @@ const focusFirstInput = async () => {
     firstInput?.focus();
 };
 
-watch(readonly, async (isReadonly) => {
+watch(() => readonly.value, (isReadonly) => {
     if (!isReadonly) {
         focusFirstInput();
-    }
+    } else panelRef.value?.focus();
 });
 
 onMounted(() => {
