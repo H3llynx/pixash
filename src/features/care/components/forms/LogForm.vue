@@ -144,11 +144,12 @@ watch(() => selectedOtherLog.value, (log) => {
     else reset();
 }, { deep: true });
 
-watch(() => mode.value, () => {
-    if (mode.value === 'view' && selectedOtherLog.value?.pictures?.length) {
-        Object.assign(formData, { pictures: [...selectedOtherLog.value.pictures] });
+
+watch(() => mode.value, (mode) => {
+    if (mode === 'view') {
+        fillLogData(selectedOtherLog.value!)
         pictures.value = [];
-    };
+    }
 });
 
 watch(() => formData.pictures, (pictures) => {
@@ -171,7 +172,7 @@ watch(() => formData.pictures, (pictures) => {
                         subtype:
                             t(`pet.logs.${selectedOtherLog!.subtype}`)
                     })
-                    }}
+                        }}
                     </h1>
                     <Button v-if="selectedOtherLog" action="delete" :aria-label="t('common.button.delete')"
                         @click="handleDelete" />
