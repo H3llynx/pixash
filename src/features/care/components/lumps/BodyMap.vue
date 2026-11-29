@@ -28,7 +28,6 @@ const {
     zoom,
     placePin,
     select,
-    getReadoutStyle,
     onPointerDown,
     onPointerMove,
     onPointerUp,
@@ -75,63 +74,87 @@ watch(() => model.value, (newValue) => {
 </script>
 
 <template>
-    <div :class="{ 'default-padding pb-1': true, 'pt-1': readonly }">
-        <div class="relative bg-bg-rgba rounded-xl flex items-center justify-center p-1 overflow-hidden"
-            ref="containerRef" @pointerdown="onPointerDown" @pointermove="onPointerMove" @pointerup="onPointerUp"
+    <div :class="{ 'default-padding': true, 'pt-1': readonly }">
+        <div class="bg-bg-rgba border border-border rounded-xl flex flex-col overflow-hidden" ref="containerRef"
+            @pointerdown="onPointerDown" @pointermove="onPointerMove" @pointerup="onPointerUp"
             @pointercancel="onPointerUp">
-            <div :class="{
-                'body-map': true, 'default-transition': !isDragging,
-                'cursor-grab': !isDragging && currentZoom > 1,
-                'cursor-grabbing': isDragging
-            }" :style="wrapperStyle">
-                <svg ref="svgRef" viewBox="0 150 1024 700" preserveAspectRatio="xMidYMid meet" fill="currentColor"
-                    @click="select">
-                    <component :is="silhouette" />
-                    <circle ref="pin" cx="0" cy="0" r="0" fill="#ea6a6a" stroke="#fff" stroke-width="3" />
-                    <g v-for="lump in otherLumps" :key="lump.id" :class="{ 'lump-marker cursor-pointer': readonly }"
-                        :role="readonly ? 'button' : undefined" :tabindex="readonly ? 0 : undefined"
-                        :aria-label="readonly ? t('common.a11y.goToItem', { item: lump.title }) : undefined"
-                        @click.stop="readonly && selectLump(lump.id)" @keydown.enter="readonly && selectLump(lump.id)"
-                        @keydown.space.prevent="readonly && selectLump(lump.id)">
-                        <circle :cx="lump.location.x" :cy="lump.location.y" :r="10 / currentZoom" fill="transparent"
-                            stroke="rgba(255, 255, 255, 0.35)" :stroke-width="2.5 / currentZoom" />
-                    </g>
-                </svg>
-            </div>
-            <div class="absolute bottom-0.5 right-0.5 flex flex-col gap-0.25" role="group"
-                :aria-label="t('health.lumps.form.bodyMapControls.zoomLabel')" @pointerdown.stop>
-                <button type="button" class="controls-btn bg-border"
-                    :aria-label="t('health.lumps.form.bodyMapControls.zoomIn')" :disabled="!canZoomIn"
-                    @click="zoom(1.3)">+</button>
-                <button type="button" class="controls-btn bg-border"
-                    :aria-label="t('health.lumps.form.bodyMapControls.zoomOut')" :disabled="!canZoomOut"
-                    @click="zoom(0.77)">−</button>
-            </div>
-            <div v-if="canZoomOut" class="grid grid-cols-3 absolute bottom-0.5 left-0.5 gap-[3px] items-center"
-                role="group" :aria-label="t('health.lumps.form.bodyMapControls.panLabel')" @pointerdown.stop>
-                <button type="button" class="controls-btn bg-border-light border border-border filter-blur"
-                    :aria-label="t('health.lumps.form.bodyMapControls.panLeft')" @click="panBy(30, 0)">
-                    <ChevronLeft :size="16" />
-                </button>
-                <div class="flex flex-col gap-1.5">
+            <p v-if="!readonly" class="p-0.5 text-sm border-b border-border text-text-secondary">
+                <strong class="text-text-softer">
+                    {{
+                        t("health.lumps.form.bodyRegions.instructions.action", {
+                            species:
+                                t(`pet.species.${selectedPet!.species}`).toLowerCase()
+                        })
+                    }}
+                </strong>
+                {{
+                    t("health.lumps.form.bodyRegions.instructions.detail")
+                }}
+            </p>
+            <div class="relative">
+                <div :class="{
+                    'body-map': true, 'default-transition': !isDragging,
+                    'cursor-grab': !isDragging && currentZoom > 1,
+                    'cursor-grabbing': isDragging
+                }" :style="wrapperStyle">
+                    <svg ref="svgRef" viewBox="0 150 1024 700" preserveAspectRatio="xMidYMid meet" fill="currentColor"
+                        @click="select">
+                        <component :is="silhouette" />
+                        <circle v-if="!readonly && (model.x || model.y)" :cx="model.x" :cy="model.y"
+                            :r="14 / currentZoom" fill="none" stroke="#ea6a6a" :stroke-width="3 / currentZoom"
+                            aria-hidden="true" class="pin-ring animate-ping" />
+                        <circle ref="pin" cx="0" cy="0" r="0" fill="#ea6a6a" stroke="#fff" stroke-width="3" />
+                        <g v-for="lump in otherLumps" :key="lump.id" :class="{ 'lump-marker cursor-pointer': readonly }"
+                            :role="readonly ? 'button' : undefined" :tabindex="readonly ? 0 : undefined"
+                            :aria-label="readonly ? t('common.a11y.goToItem', { item: lump.title }) : undefined"
+                            @click.stop="readonly && selectLump(lump.id)"
+                            @keydown.enter="readonly && selectLump(lump.id)"
+                            @keydown.space.prevent="readonly && selectLump(lump.id)">
+                            <title v-if="readonly">{{ lump.title }}</title>
+                            <circle class="lump-halo" :cx="lump.location.x" :cy="lump.location.y" :r="22 / currentZoom"
+                                aria-hidden="true" />
+                            <circle class="lump-dot" :cx="lump.location.x" :cy="lump.location.y" :r="10 / currentZoom"
+                                fill="transparent" stroke="rgba(255, 255, 255, 0.35)"
+                                :stroke-width="2.5 / currentZoom" />
+                        </g>
+                    </svg>
+                </div>
+                <div class="absolute bottom-0.5 right-0.5 flex flex-col gap-0.25" role="group"
+                    :aria-label="t('health.lumps.form.bodyMapControls.zoomLabel')" @pointerdown.stop>
+                    <button type="button" class="controls-btn bg-border"
+                        :aria-label="t('health.lumps.form.bodyMapControls.zoomIn')" :disabled="!canZoomIn"
+                        @click="zoom(1.3)">+</button>
+                    <button type="button" class="controls-btn bg-border"
+                        :aria-label="t('health.lumps.form.bodyMapControls.zoomOut')" :disabled="!canZoomOut"
+                        @click="zoom(0.77)">−</button>
+                </div>
+                <div v-if="canZoomOut" class="grid grid-cols-3 absolute bottom-0.5 left-0.5 gap-[3px] items-center"
+                    role="group" :aria-label="t('health.lumps.form.bodyMapControls.panLabel')" @pointerdown.stop>
                     <button type="button" class="controls-btn bg-border-light border border-border filter-blur"
-                        :aria-label="t('health.lumps.form.bodyMapControls.panUp')" @click="panBy(0, 30)">
-                        <ChevronUp :size="16" />
+                        :aria-label="t('health.lumps.form.bodyMapControls.panLeft')" @click="panBy(30, 0)">
+                        <ChevronLeft :size="16" />
                     </button>
+                    <div class="flex flex-col gap-1.5">
+                        <button type="button" class="controls-btn bg-border-light border border-border filter-blur"
+                            :aria-label="t('health.lumps.form.bodyMapControls.panUp')" @click="panBy(0, 30)">
+                            <ChevronUp :size="16" />
+                        </button>
+                        <button type="button" class="controls-btn bg-border-light border border-border filter-blur"
+                            :aria-label="t('health.lumps.form.bodyMapControls.panDown')" @click="panBy(0, -30)">
+                            <ChevronDown :size="16" />
+                        </button>
+                    </div>
                     <button type="button" class="controls-btn bg-border-light border border-border filter-blur"
-                        :aria-label="t('health.lumps.form.bodyMapControls.panDown')" @click="panBy(0, -30)">
-                        <ChevronDown :size="16" />
+                        :aria-label="t('health.lumps.form.bodyMapControls.panRight')" @click="panBy(-30, 0)">
+                        <ChevronRight :size="16" />
                     </button>
                 </div>
-                <button type="button" class="controls-btn bg-border-light border border-border filter-blur"
-                    :aria-label="t('health.lumps.form.bodyMapControls.panRight')" @click="panBy(-30, 0)">
-                    <ChevronRight :size="16" />
-                </button>
             </div>
+            <p v-if="locationText" class="text-sm text-accent p-0.5 border-t border-border">{{ locationText }}
+            </p>
         </div>
-        <p :class="getReadoutStyle()" id="locationReadout">{{ locationText }}</p>
         <Selector v-if="!readonly" :legend="t('health.lumps.form.bodyRegions.instructions2')"
-            class="region-radios px-0 py-0.5" legendHidden>
+            class="region-radios px-0 mt-1">
             <Input v-for="region in bodyRegions" :key="region.id" type="radio" name="body-region" :value="region.id"
                 :label="t(`health.lumps.form.bodyRegions.${region.id}`)" @change="placePin(region.x, region.y)"
                 :model-value="selectedId" />
@@ -144,6 +167,8 @@ watch(() => model.value, (newValue) => {
     width: 100%;
     max-width: 380px;
     height: 260px;
+    padding: 1rem;
+    margin: auto;
 
     svg {
         display: block;
@@ -167,16 +192,48 @@ watch(() => model.value, (newValue) => {
     }
 }
 
-.lump-marker:focus-visible circle {
-    outline-width: 4px;
-    outline-style: solid;
-    outline-offset: 3px;
-    outline-color: var(--color-gold);
-    border-radius: 0.75rem;
-    border-radius: 999px;
+.lump-halo,
+.lump-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: 0.2s ease;
 }
 
-.region-radios :deep(p::first-letter) {
+.lump-halo {
+    fill: #ffffff;
+    opacity: 0;
+    transform: scale(0.4);
+    pointer-events: none;
+}
+
+.lump-marker:hover .lump-halo,
+.lump-marker:focus-visible .lump-halo {
+    opacity: 0.25;
+    transform: scale(1);
+}
+
+.lump-marker:hover .lump-dot,
+.lump-marker:focus-visible .lump-dot {
+    fill: #e1e7e8;
+    stroke: #fff;
+    transform: scale(1.2);
+}
+
+.region-radios p::first-letter {
     text-transform: uppercase;
+}
+
+.region-radios :deep(legend) {
+    text-transform: lowercase;
+    font-weight: normal;
+
+    &::first-letter {
+        text-transform: uppercase;
+    }
+}
+
+.pin-ring {
+    transform-box: fill-box;
+    transform-origin: center;
 }
 </style>

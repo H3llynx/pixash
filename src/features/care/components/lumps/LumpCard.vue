@@ -21,6 +21,8 @@ const status = computed(() => isLumpRemoved(props.lump.id) ? "removed" : getLate
 const size = computed(() => getLatestLumpCheckValue(checks.value, "size"));
 const picture = computed(() => getLatestLumpCheckValue(checks.value, "pictures")?.at(-1));
 const location = computed(() => {
+    const { x, y } = props.lump.location;
+    if (!pet.value || (!x && !y)) return null;
     const region = getNearestBodyRegion(pet.value?.species as "dog" | "cat", props.lump.location.x, props.lump.location.y);
     return getRegionLabel(region.id, props.lump);
 });
@@ -30,7 +32,7 @@ const trend = computed(() => getSizeTrend(props.lump.id));
 
 <template>
     <button @click="openModal(lump, 'view')"
-        :class="['card w-3xs border p-0 overflow-hidden', lump.state === 'malignant' ? 'border-error-border' : 'border-border']">
+        :class="['card w-3xs border border-border p-0 overflow-hidden', lump.state === 'malignant' && 'border-error-border', lump.state === 'benign' && 'border-success-border']">
         <div class="w-full bg-picture-placeholder h-7 flex justify-center items-center overflow-hidden">
             <img v-if="picture" :src="picture" class="w-full object-cover">
             <span v-else>📷</span>
@@ -40,9 +42,9 @@ const trend = computed(() => getSizeTrend(props.lump.id));
                 <h4>{{ lump.title }}</h4>
                 <span v-if="size" class="text-text-secondary text-xs shrink-0">{{ fromMm(Number(size.valueMm),
                     size.displayUnit)
-                }} {{ size.displayUnit }}</span>
+                    }} {{ size.displayUnit }}</span>
             </div>
-            <span class="text-text-secondary text-xs font-medium inline-flex">
+            <span v-if="location" class="text-text-secondary text-xs font-medium inline-flex">
                 {{ location }} · {{ t('common.text.lastChecked', { date: tsToDate(lastChecked, "dateShort") })
                 }}
             </span>

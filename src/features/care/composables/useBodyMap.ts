@@ -21,7 +21,7 @@ export const useBodyMap = (model: Ref<LumpPosition>, readonly: Ref<boolean>) => 
     const containerRef = ref<HTMLDivElement | null>(null);
     const svgRef = ref<SVGSVGElement | null>(null);
     const pin = ref<SVGCircleElement | null>(null);
-    const locationText = ref<string>(t("health.lumps.form.bodyRegions.instructions"));
+    const locationText = ref<string>("");
 
     let lastNearest: BodyRegion | null = null;
     let dragStart = { x: 0, y: 0 };
@@ -141,17 +141,10 @@ export const useBodyMap = (model: Ref<LumpPosition>, readonly: Ref<boolean>) => 
 
     const updateReadout = () => {
         if (!lastNearest) {
-            locationText.value = t("health.lumps.form.bodyRegions.instructions");
+            locationText.value = ""
             return;
         }
         locationText.value = `📍 ${regionLabel(lastNearest.id)}`;
-    };
-
-    const getReadoutStyle = () => {
-        return {
-            "text-sm my-0.5 text-accent": true,
-            "text-text-secondary": locationText.value === t("health.lumps.form.bodyRegions.instructions")
-        }
     };
 
     watch(currentZoom, sizePin);
@@ -195,7 +188,6 @@ export const useBodyMap = (model: Ref<LumpPosition>, readonly: Ref<boolean>) => 
         onPointerDown,
         onPointerMove,
         onPointerUp,
-        regionLabel,
-        getReadoutStyle,
+        regionLabel
     }
 }

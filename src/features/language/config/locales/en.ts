@@ -549,8 +549,11 @@ export default {
                     panRight: "Pan right"
                 },
                 bodyRegions: {
-                    instructions: "Select a spot on the diagram",
-                    instructions2: "Or chose from the following options:",
+                    instructions: {
+                        action: "Tap the {species}",
+                        detail: "to place the pin on the exact spot"
+                    },
+                    instructions2: "Or choose a body part directly:",
                     left: "Left",
                     Right: "Right",
                     snout: "{side} snout",

@@ -549,6 +549,11 @@ export default {
                     panRight: "Desplazar a la derecha"
                 },
                 bodyRegions: {
+                    instructions: {
+                        action: "Toca el {species}",
+                        detail: "para colocar el marcador en el lugar exacto"
+                    },
+                    instructions2: "O elige directamente una parte del cuerpo",
                     snout: "Hocico {side}",
                     head: "Cabeza {sideF}",
                     ear: "Oreja {sideF}",

@@ -548,7 +548,11 @@ export default {
                     panRight: "Déplacer vers la droite"
                 },
                 bodyRegions: {
-                    instructions: "Sélectionnez un emplacement sur le schéma",
+                    instructions: {
+                        action: "Touchez le {species}",
+                        detail: "pour placer le repère à l'endroit exact"
+                    },
+                    instructions2: "Ou choisissez directement une partie du corps",
                     snout: "Museau {side}",
                     head: "Tête {sideF}",
                     ear: "Oreille {sideF}",

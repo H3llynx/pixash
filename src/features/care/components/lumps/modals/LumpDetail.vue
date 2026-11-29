@@ -36,6 +36,8 @@ const getStateStyle = computed(() => {
 });
 const location = computed(() => {
     if (!checkedLump.value || !pet.value) return "";
+    const { x, y } = checkedLump.value.location;
+    if (!x && !y) return null;
     const region = getNearestBodyRegion(pet.value.species as "dog" | "cat", checkedLump.value.location.x, checkedLump.value.location.y);
     return getRegionLabel(region.id, checkedLump.value);
 });
@@ -75,7 +77,7 @@ const openLightbox = (pictures: string[], index = 0) => {
 <template>
     <FreeModal v-model="isViewModalOpen" size="md" color="secondary">
         <div v-if="checkedLump"
-            :class="['scroll-container', checkedLump.state === 'malignant' && 'border border-error-border']">
+            :class="['scroll-container', checkedLump.state === 'malignant' && 'border border-error-border', checkedLump.state === 'benign' && 'border border-success-border']">
             <div class="px-1.5 py-1 bg-picture-placeholder relative">
                 <img v-if="mainPicture" :src="mainPicture" alt=""
                     class="absolute inset-0 w-full h-full object-cover opacity-60 brightness-70" loading="lazy" />
@@ -91,7 +93,7 @@ const openLightbox = (pictures: string[], index = 0) => {
                         checkedLump?.title }}
                 </h2>
                 <div class="flex items-center gap-0.5 relative flex-wrap">
-                    <span class="bg-bg shadow-lg tag px-0.5">📍
+                    <span v-if=location class="bg-bg shadow-lg tag px-0.5">📍
                         {{ location }}</span>
                     <span class="rounded-full text-[0.7rem] px-0.5 py-0.25 tracking-wide uppercase font-medium text-bg"
                         :style="{ backgroundColor: LUMP_STATUS.find(s => s.id === status)?.rgb }">
