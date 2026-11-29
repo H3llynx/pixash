@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Eye, EyeClosed } from '@lucide/vue';
+import { Pen, PenOff } from '@lucide/vue';
 import { reactive, ref, Transition, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import Button from '../../../components/Button.vue';
@@ -96,9 +96,9 @@ watch(() => selectedPet.value?.insurance, (insurance) => {
                 :disabled="loading" @change="toggleInsurance" />
             <Button v-if="selectedPet?.insured" variant="tertiary" size="xxs"
                 @click="isUpdatingInsurance = !isUpdatingInsurance" :disabled="loading">
-                <Eye :size="14" v-if="!isUpdatingInsurance" />
-                <EyeClosed :size="14" v-else />
                 {{ t(isUpdatingInsurance ? 'common.button.hide' : 'pet.insurance.update') }}
+                <Pen :size="13" v-if="!isUpdatingInsurance" />
+                <PenOff :size="13" v-else />
             </Button>
         </div>
         <Transition name="toast">
