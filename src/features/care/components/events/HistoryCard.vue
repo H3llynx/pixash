@@ -70,7 +70,8 @@ const weight = computed(() => {
                 </p>
             </div>
         </div>
-        <Button variant="ghost" size="min" :aria-label="t('common.button.edit')" @click="handleEventClick(event)">
+        <Button v-if="event.type !== 'weight'" variant="ghost" size="min" :aria-label="t('common.button.edit')"
+            @click="handleEventClick(event)">
             <Ellipsis :size="18" />
         </Button>
     </div>
