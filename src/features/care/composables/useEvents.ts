@@ -13,7 +13,7 @@ const nextDueModalOpen = ref<boolean>(false);
 const nextDueModalEvent = ref<PetEvent | null>(null)
 
 export const useEvents = () => {
-    const { vaccines, pets, vetVisits, treatments, logs, vets, selectedPet, isForSpecificPet, selectVaccine, selectVisit, selectLog, selectedPetCare } = usePets();
+    const { vaccines, pets, vetVisits, treatments, logs, vets, selectedPet, isForSpecificPet, selectVaccine, selectVisit, selectLog } = usePets();
     const { t } = useI18n();
 
     const calendarEvents = computed(() => [
@@ -132,7 +132,6 @@ export const useEvents = () => {
             const log = logs.value.find(l => l.id === event.id) as LogExtended;
             selectLog(log);
         }
-        selectedPetCare.value = event;
     };
 
     const openNextDueModal = (event: PetEvent) => {

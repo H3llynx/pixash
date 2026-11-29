@@ -21,7 +21,6 @@ const {
   error: careError,
   loading: careLoading,
   vetLoading,
-  treatmentLoading,
   isAddingCare,
   resetCareState,
   vaccines,
@@ -53,7 +52,7 @@ const {
   addNewLog,
   updateSelectedLog,
   deleteSelectedLog,
-  savingLogIds,
+  savingCareIds,
   savingNewLog,
   treatments,
   selectedTreatment,
@@ -66,8 +65,7 @@ const {
   selectedLump,
   addNewLump,
   updateSelectedLump,
-  deleteSelectedLump,
-  selectedPetCare
+  deleteSelectedLump
 } = useCare(pets);
 
 const hasVets = computed(() => vets.value.length > 0);
@@ -282,7 +280,6 @@ export const usePets = () => {
     loading,
     vetLoading,
     careLoading,
-    treatmentLoading,
     error,
     careError,
     isAddingPet,
@@ -325,7 +322,7 @@ export const usePets = () => {
     updateSelectedLog,
     deleteSelectedLog,
     resetPetActions,
-    savingLogIds,
+    savingCareIds,
     savingNewLog,
     treatments,
     selectedTreatment,
@@ -340,7 +337,6 @@ export const usePets = () => {
     lumps,
     addNewLump,
     updateSelectedLump,
-    deleteSelectedLump,
-    selectedPetCare
+    deleteSelectedLump
   };
 };

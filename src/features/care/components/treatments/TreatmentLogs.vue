@@ -2,6 +2,7 @@
 import { Pen, X } from '@lucide/vue';
 import { useI18n } from 'vue-i18n';
 import Button from '../../../../components/Button.vue';
+import { usePets } from '../../../pets/composables/usePets.ts';
 import type { PetExtended } from '../../../pets/types.ts';
 import { useTreatments } from '../../composables/useTreatments.ts';
 import type { MedicineDb, TreatmentExtended } from '../../types.ts';
@@ -14,7 +15,8 @@ const props = defineProps<{
     colorIndex: number
 }>();
 
-const { openModal, getTodayLoggedList, getDailyDosesToLog, getDailyMissedDoses, deleteDose, savingLogIds, savingNewLog, logDose } = useTreatments();
+const { savingCareIds } = usePets();
+const { openModal, getTodayLoggedList, getDailyDosesToLog, getDailyMissedDoses, deleteDose, savingNewLog, logDose } = useTreatments();
 const { t, locale } = useI18n();
 
 const getSortedLoggedList = (pet: PetExtended, treatment: TreatmentExtended, medication: MedicineDb) =>
@@ -24,7 +26,7 @@ const getSortedLoggedList = (pet: PetExtended, treatment: TreatmentExtended, med
 <template>
     <div class="flex gap-0.5 mt-0.5 flex-wrap" :style="{ '--custom-color': getTreatmentColor(colorIndex), }">
         <div v-for="log in getSortedLoggedList(props.pet, props.treatment, medication)" :key="log.id"
-            :class="{ 'log p-0.5 rounded-xl flex gap-1 justify-between items-center': true, 'opacity-40 animate-pulse': savingLogIds.has(log.id) }"
+            :class="{ 'log p-0.5 rounded-xl flex gap-1 justify-between items-center': true, 'opacity-40 animate-pulse': savingCareIds.has(log.id) }"
             :style="{
                 color: getTreatmentColor(colorIndex), backgroundColor: getTreatmentBackground(colorIndex)
             }">
@@ -37,11 +39,11 @@ const getSortedLoggedList = (pet: PetExtended, treatment: TreatmentExtended, med
                     minute: '2-digit'
                 }) }}</p>
             <div class="flex gap-[3px] flex-col">
-                <Button :disabled="savingLogIds.has(log.id)" variant="ghost" size="min"
+                <Button :disabled="savingCareIds.has(log.id)" variant="ghost" size="min"
                     :aria-label="t('health.cta.editMedTime')" @click="openModal('edit', treatment, medication, log)">
                     <Pen :size="13" />
                 </Button>
-                <Button :disabled="savingLogIds.has(log.id)" variant="ghost" size="min"
+                <Button :disabled="savingCareIds.has(log.id)" variant="ghost" size="min"
                     :aria-label="t('common.button.delete')" @click="deleteDose(log)">
                     <X :size="13" />
                 </Button>

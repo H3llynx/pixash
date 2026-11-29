@@ -17,7 +17,7 @@ const isModalOpen = ref<boolean>(false);
 const modalState = ref<"add" | "edit" | null>(null);
 
 export const useTreatments = () => {
-    const { treatments, addNewLog, updateSelectedLog, deleteSelectedLog, careError, savingLogIds, savingNewLog } = usePets();
+    const { treatments, addNewLog, updateSelectedLog, deleteSelectedLog, careError, savingNewLog } = usePets();
     const { currentMonth } = useEvents();
     const { show } = useToast();
     const { t } = useI18n();
@@ -253,24 +253,18 @@ export const useTreatments = () => {
     };
 
     const editLogTime = async (log: MedicationLogExtended, updatedLog: Log) => {
-        savingLogIds.add(log.id);
         try {
             await updateSelectedLog(log, updatedLog);
         } catch (e) {
             show({ type: "error", title: t("toast.error.genericTitle"), message: careError.value || "" });
-        } finally {
-            savingLogIds.delete(log.id);
         }
     };
 
     const deleteDose = async (log: MedicationLogExtended) => {
-        savingLogIds.add(log.id);
         try {
             await deleteSelectedLog(log);
         } catch (e) {
             show({ type: "error", title: t("toast.error.genericTitle"), message: careError.value || "" });
-        } finally {
-            savingLogIds.delete(log.id);
         }
     };
 
@@ -299,7 +293,6 @@ export const useTreatments = () => {
         editedLog,
         editedTreatment,
         logMedication,
-        savingLogIds,
         savingNewLog,
         missedDate,
         deleteDose,

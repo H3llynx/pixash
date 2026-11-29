@@ -12,7 +12,7 @@ import { LUMP_STATE, LUMP_STATUS } from '../../../config.ts';
 import type { LumpCheckExtended } from '../../../types.ts';
 import { fromMm, getLatestLumpCheckValue, getNearestBodyRegion, getRegionLabel } from '../../../utils.ts';
 
-const { pets, selectLump, savingLogIds } = usePets();
+const { pets, selectLump, savingCareIds } = usePets();
 const { selectedLumpChecks, selectedCheck, isViewModalOpen, openModal, checkedLump, deleteCheck, closeModal, isLumpRemoved, getSizeProgression } = useLumpCheck();
 const { t } = useI18n();
 const { show, onHide, visibleRef, indexRef, imgsRef, changeIndex } = useEasyLightbox({ imgs: [] });
@@ -120,7 +120,7 @@ const openLightbox = (pictures: string[], index = 0) => {
                         mm</span>
                     <span class="block text-xs tracking-wide uppercase text-text-secondary">{{
                         t("health.lumps.sinceFirstMeasured")
-                    }}
+                        }}
                     </span>
                 </div>
                 <div>
@@ -140,7 +140,7 @@ const openLightbox = (pictures: string[], index = 0) => {
             </div>
             <h3 class="px-1.5 pt-1 pb-0.5 text-sm uppercase tracking-wide text-text-secondary">
                 {{ t("common.text.timeline") }}</h3>
-            <div :class="{ 'flex items-center gap-0.75 px-1.5 py-1 not-last:border-b border-border text-sm': true, 'opacity-40 animate-pulse': savingLogIds.has(check.id) }"
+            <div :class="{ 'flex items-center gap-0.75 px-1.5 py-1 not-last:border-b border-border text-sm': true, 'opacity-40 animate-pulse': savingCareIds.has(check.id) }"
                 v-for="check in selectedLumpChecks" :key="check.id">
                 <div
                     class="w-3.5 h-3 rounded-xl bg-picture-placeholder border-b border-border-light flex justify-center items-center overflow-hidden">

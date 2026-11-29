@@ -4,7 +4,7 @@ import { addLog, addLump, addTreatment, addVaccine, addVet, addVetVisit, deleteL
 import { resetState } from "../../../utils";
 import type { PetExtended } from "../../pets/types";
 import { useAuth } from "../../user/composables/useAuth";
-import type { Log, LogExtended, LumpExtended, LumpRecord, PetEvent, TreatmentExtended, TreatmentRecord, VaccineExtended, VaccineRecord, Vet, VetExtended, VisitExtended, VisitRecord } from "../types";
+import type { Log, LogExtended, LumpExtended, LumpRecord, TreatmentExtended, TreatmentRecord, VaccineExtended, VaccineRecord, Vet, VetExtended, VisitExtended, VisitRecord } from "../types";
 import { getCurrentWeight, getNextAntiparasitic, getNextVaccine, getNextVisit } from "../utils";
 
 export const useCare = (pets: Ref<PetExtended[]>) => {
@@ -23,7 +23,6 @@ export const useCare = (pets: Ref<PetExtended[]>) => {
 
     const loading = ref<boolean>(false);
     const vetLoading = ref<boolean>(false);
-    const treatmentLoading = ref<boolean>(false);
     const error = ref<string | null>(null);
     const isAddingCare = reactive({
         vet: false,
@@ -36,9 +35,8 @@ export const useCare = (pets: Ref<PetExtended[]>) => {
         other: false,
     });
     const isUpdatingVet = ref<boolean>(false);
-    const savingLogIds = reactive(new Set<string>());
+    const savingCareIds = reactive(new Set<string>());
     const savingNewLog = ref<boolean>(false);
-    const selectedPetCare = ref<PetEvent | null>(null);
 
     const vaccines = computed(() => pets.value.flatMap(pet => pet.vaccines || []));
     const vetVisits = computed(() => pets.value.flatMap(pet => pet.vetVisits || []));
@@ -94,7 +92,6 @@ export const useCare = (pets: Ref<PetExtended[]>) => {
         selectVisit(null);
         selectLump(null);
         selectTreatment(null);
-        selectedPetCare.value = null;
     };
 
     const handleHealthAction = async <T>(
@@ -116,7 +113,6 @@ export const useCare = (pets: Ref<PetExtended[]>) => {
             console.error(e)
             throw e;
         } finally {
-            if (selectedPetCare.value) selectedPetCare.value = null;
             if (onFinal) onFinal();
         }
     };
@@ -159,22 +155,26 @@ export const useCare = (pets: Ref<PetExtended[]>) => {
     const updateSelectedVaccine = async (vaccine: VaccineExtended, data: VaccineRecord) => {
         await handleHealthAction(async () => {
             loading.value = true;
+            savingCareIds.add(vaccine.id);
             await updateVaccine(vaccine, user.value!.uid, data);
             await refreshPetHealth(vaccine.petId);
             selectVaccine(null);
         }, () => {
             loading.value = false;
+            savingCareIds.delete(vaccine.id);
         });
     };
 
     const deleteSelectedVaccine = async (vaccine: VaccineExtended) => {
         await handleHealthAction(async () => {
             loading.value = true;
+            savingCareIds.add(vaccine.id);
             await deleteVaccine(vaccine, user.value!.uid);
             await refreshPetHealth(vaccine.petId);
             selectVaccine(null);
         }, () => {
             loading.value = false;
+            savingCareIds.delete(vaccine.id);
         });
     };
 
@@ -189,22 +189,26 @@ export const useCare = (pets: Ref<PetExtended[]>) => {
     const updateSelectedVisit = async (visit: VisitExtended, data: VisitRecord) => {
         await handleHealthAction(async () => {
             loading.value = true;
+            savingCareIds.add(visit.id);
             await updateVetVisit(visit, user.value!.uid, data);
             await refreshPetHealth(visit.petId);
             selectVisit(null);
         }, () => {
             loading.value = false;
+            savingCareIds.delete(visit.id);
         });
     };
 
     const deleteSelectedVisit = async (visit: VisitExtended) => {
         await handleHealthAction(async () => {
             loading.value = true;
+            savingCareIds.add(visit.id);
             selectVisit(null);
             await deleteVisit(visit, user.value!.uid);
             await refreshPetHealth(visit.petId);
         }, () => {
             loading.value = false;
+            savingCareIds.delete(visit.id);
         });
     };
 
@@ -284,21 +288,25 @@ export const useCare = (pets: Ref<PetExtended[]>) => {
     const updateSelectedLog = async (log: LogExtended, data: Log) => {
         await handleHealthAction(async () => {
             loading.value = true;
+            savingCareIds.add(log.id);
             await updateLog(log, user.value!.uid, data);
             await refreshPetHealth(log.petId);
             const updatedLog = logs.value.find(l => l.id === log.id);
             if (updatedLog) selectedLog.value = updatedLog;
         }, () => {
             loading.value = false;
+            savingCareIds.delete(log.id);
         });
     };
 
     const deleteSelectedLog = async (log: Pick<LogExtended, "id" | "petId">) => {
         await handleHealthAction(async () => {
+            savingCareIds.add(log.id);
             await deleteLog(log, user.value!.uid);
             await refreshPetHealth(log.petId);
             selectLog(null);
-        });
+        }, () => savingCareIds.delete(log.id)
+        );
     };
 
     const addNewTreatment = async (newTreatment: TreatmentRecord, petId: string) => {
@@ -311,23 +319,23 @@ export const useCare = (pets: Ref<PetExtended[]>) => {
 
     const updateSelectedTreatment = async (treatment: TreatmentExtended, data: TreatmentRecord) => {
         await handleHealthAction(async () => {
-            treatmentLoading.value = true;
+            savingCareIds.add(treatment.id);
             await updateTreatment(treatment, user.value!.uid, data);
             await refreshPetHealth(treatment.petId);
             selectTreatment(null);
         }, () => {
-            treatmentLoading.value = false;
+            savingCareIds.delete(treatment.id);
         });
     };
 
     const deleteSelectedTreatment = async (treatment: TreatmentExtended) => {
         await handleHealthAction(async () => {
-            treatmentLoading.value = true;
+            savingCareIds.add(treatment.id);
             await deleteTreatment(treatment, user.value!.uid);
             await refreshPetHealth(treatment.petId);
             selectTreatment(null);
         }, () => {
-            treatmentLoading.value = false;
+            savingCareIds.delete(treatment.id);
         });
     };
 
@@ -363,7 +371,6 @@ export const useCare = (pets: Ref<PetExtended[]>) => {
         error,
         loading,
         vetLoading,
-        treatmentLoading,
         resetCareState,
         vaccines,
         vetVisits,
@@ -395,7 +402,7 @@ export const useCare = (pets: Ref<PetExtended[]>) => {
         addNewLog,
         updateSelectedLog,
         deleteSelectedLog,
-        savingLogIds,
+        savingCareIds,
         savingNewLog,
         treatments,
         selectedTreatment,
@@ -408,7 +415,6 @@ export const useCare = (pets: Ref<PetExtended[]>) => {
         lumps,
         addNewLump,
         updateSelectedLump,
-        deleteSelectedLump,
-        selectedPetCare
+        deleteSelectedLump
     };
 };

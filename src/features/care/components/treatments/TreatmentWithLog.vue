@@ -13,7 +13,7 @@ import type { TreatmentExtended } from '../../types.ts';
 import { getTreatmentColor, getTreatmentProgress } from '../../utils.ts';
 import MedicationDetails from './MedicationDetails.vue';
 
-const { selectTreatment, pets, treatmentLoading, selectedTreatment } = usePets();
+const { selectTreatment, pets, savingCareIds } = usePets();
 const { petViewed } = useAllPetsView();
 const { t } = useI18n();
 
@@ -29,8 +29,7 @@ const pet = computed(() => pets.value.find(pet => pet.id === props.treatment.pet
 </script>
 
 <template>
-    <div :class="{ 'animate-pulse': treatmentLoading && selectedTreatment?.id === treatment.id, 'card card-border': true }"
-        v-if="pet">
+    <div :class="{ 'animate-pulse': savingCareIds.has(treatment.id), 'card card-border': true }" v-if="pet">
         <div class="flex gap-1 justify-between">
             <h4>{{ treatment.name }}</h4>
             <PetTag v-if="tag && !petViewed" class="ml-auto"

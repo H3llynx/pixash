@@ -11,7 +11,7 @@ import { getTreatmentProgress } from '../../utils.ts';
 import DateTag from '../events/DateTag.vue';
 import TreatmentWithLog from './TreatmentWithLog.vue';
 
-const { selectTreatment, treatmentLoading, selectedTreatment, pets } = usePets();
+const { selectTreatment, savingCareIds, pets } = usePets();
 const { filteredMonthTreatments, petViewed } = useAllPetsView();
 const { t } = useI18n();
 </script>
@@ -24,7 +24,7 @@ const { t } = useI18n();
                 :key="treatment.id" :treatment="treatment" :colorIndex="index" tag />
             <Button v-for="treatment in filteredMonthTreatments.filter(t => !t.isActive)" variant="card" size="card"
                 :key="treatment.id" @click="selectTreatment(treatment)" :aria-label="t('health.cta.viewTreatment')"
-                :class="{ 'animate-pulse': treatmentLoading && selectedTreatment?.id === treatment.id, 'opacity-60': treatment.isPast }">
+                :class="{ 'animate-pulse': savingCareIds.has(treatment.id), 'opacity-60': treatment.isPast }">
                 <div class="rounded-xl w-4 h-4 bg-border text-4xl flex shrink-0 justify-center items-center">
                     <Pill />
                 </div>

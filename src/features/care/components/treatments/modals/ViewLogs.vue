@@ -5,11 +5,13 @@ import { useI18n } from 'vue-i18n';
 import Button from '../../../../../components/Button.vue';
 import FreeModal from '../../../../../components/FreeModal.vue';
 import { formatDateRange, tsToDate } from '../../../../../utils.ts';
+import { usePets } from '../../../../pets/composables/usePets.ts';
 import type { PetExtended } from '../../../../pets/types.ts';
 import { useTreatments } from '../../../composables/useTreatments.ts';
 import type { MedicationLogExtended, MedicineDb, TreatmentExtended } from '../../../types.ts';
 
-const { getMissedDosesHistory, deleteDose, savingLogIds, openModal } = useTreatments();
+const { savingCareIds } = usePets();
+const { getMissedDosesHistory, deleteDose, openModal } = useTreatments();
 const { t, locale } = useI18n();
 
 const props = defineProps<{
@@ -57,7 +59,7 @@ const missed = computed(() => getMissedDosesHistory(props.pet, props.treatment, 
                         t("health.treatment.historyModal.window") }}</span>
                 </div>
             </div>
-            <div :class="{ 'flex justify-between items-center px-1.5 py-1 text-sm border-b border-border': true, 'opacity-40 animate-pulse': savingLogIds.has(log.id) }"
+            <div :class="{ 'flex justify-between items-center px-1.5 py-1 text-sm border-b border-border': true, 'opacity-40 animate-pulse': savingCareIds.has(log.id) }"
                 v-for="log in logs" :key="log.id">
                 <div>
                     <h4>{{ tsToDate(log.givenAt, "date") }}</h4>
@@ -75,12 +77,12 @@ const missed = computed(() => getMissedDosesHistory(props.pet, props.treatment, 
                     v-if="medication.endDate && log.givenAt > medication.endDate">{{
                         t("health.treatment.historyModal.afterEnd") }}</span>
                 <div class="flex gap-0.5">
-                    <Button :disabled="savingLogIds.has(log.id)" variant="ghost" size="min"
+                    <Button :disabled="savingCareIds.has(log.id)" variant="ghost" size="min"
                         :aria-label="t('health.cta.editMedTime')"
                         @click="openModal('edit', treatment, medication, log)">
                         <Pen :size="13" />
                     </Button>
-                    <Button :disabled="savingLogIds.has(log.id)" variant="ghost" size="min"
+                    <Button :disabled="savingCareIds.has(log.id)" variant="ghost" size="min"
                         :aria-label="t('common.button.delete')" @click="deleteDose(log)">
                         <X :size="13" />
                     </Button>

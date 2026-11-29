@@ -10,8 +10,8 @@ import { usePets } from '../../../../pets/composables/usePets.ts';
 import { useTreatments } from '../../../composables/useTreatments.ts';
 import type { Log } from '../../../types.ts';
 
-const { pets } = usePets();
-const { isModalOpen, closeModal, modalState, editLogTime, logDose, editedLog, editedTreatment, savingLogIds, savingNewLog, missedDate, logMedication, getDailyDosesToLog } = useTreatments();
+const { pets, savingCareIds } = usePets();
+const { isModalOpen, closeModal, modalState, editLogTime, logDose, editedLog, editedTreatment, savingNewLog, missedDate, logMedication, getDailyDosesToLog } = useTreatments();
 const { t } = useI18n();
 
 const timeData = ref<string>("");
@@ -130,11 +130,11 @@ watch(() => modalState.value, (state) => {
             <Input v-model="timeData" :type="inputType" id="medication-time-log"
                 :min="inputType === 'datetime-local' ? minMedicationDate : undefined"
                 :max="inputType === 'datetime-local' ? maxMedicationDate : maxTime" />
-            <Button :disabled="modalState === 'add' ? savingNewLog : (!!editedLog && savingLogIds.has(editedLog.id))">
+            <Button :disabled="modalState === 'add' ? savingNewLog : (!!editedLog && savingCareIds.has(editedLog.id))">
                 {{ t("common.button.confirm")
                 }}
             </Button>
-            <Button :disabled="modalState === 'add' ? savingNewLog : (!!editedLog && savingLogIds.has(editedLog.id))"
+            <Button :disabled="modalState === 'add' ? savingNewLog : (!!editedLog && savingCareIds.has(editedLog.id))"
                 type="button" variant="ghost" @click="handleCancel">{{
                     t("common.button.cancel")
                 }}</Button>

@@ -15,7 +15,7 @@ import type { TreatmentExtended } from '../../types.ts';
 import DateTag from '../events/DateTag.vue';
 import LogHistory from './LogHistory.vue';
 
-const { pets, vets, selectTreatment, treatmentLoading, selectedTreatment } = usePets();
+const { pets, vets, selectTreatment, savingCareIds } = usePets();
 const { getTotalLogs } = useTreatments();
 const { petViewed } = useAllPetsView();
 const { t } = useI18n();
@@ -30,7 +30,7 @@ const vet = computed(() => isRegisteredVet.value?.name ?? props.treatment.vet);
 
 <template>
     <div
-        :class="{ 'animate-pulse': treatmentLoading && selectedTreatment?.id === treatment.id, 'card w-full md:max-w-md border border-border gap-1': true }">
+        :class="{ 'animate-pulse': savingCareIds.has(treatment.id), 'card w-full md:max-w-md border border-border gap-1': true }">
         <div>
             <div class="card flex-row w-full justify-between items-start">
                 <h4>{{ treatment.name }}</h4>

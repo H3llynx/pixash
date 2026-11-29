@@ -12,7 +12,7 @@ import type { PetEvent } from '../../types.ts';
 import DateTag from './DateTag.vue';
 import EventIcon from './EventIcon.vue';
 
-const { vets, careLoading, selectedPetCare } = usePets();
+const { vets, savingCareIds } = usePets();
 const { t } = useI18n();
 const { useEventData, openNextDueModal, handleEventClick } = useEvents();
 
@@ -23,7 +23,7 @@ const date = computed(() => props.event.dueOn ?? props.event.date ?? props.event
 </script>
 <template>
     <div tabindex="0" role="button" :class="{
-        'animate-pulse': careLoading && selectedPetCare?.id === event.id,
+        'animate-pulse': savingCareIds?.has(event.id),
         'card border border-border bg-bg-rgba default-transition hover:scale-105 hover:bg-bg-2 cursor-pointer flex-row md:max-w-md gap-1.5 justify-between': true
     }" @click="handleEventClick(event)" @keydown.enter="handleEventClick(event)">
         <div class="flex gap-0.5 w-full min-w-0 h-full">

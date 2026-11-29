@@ -12,7 +12,7 @@ import { fromMm } from '../../utils.ts';
 
 const { t } = useI18n();
 const { selectedLumpChecks, deleteCheck, selectedCheck, openModal } = useLumpCheck();
-const { lumps, savingLogIds } = usePets();
+const { lumps, savingCareIds } = usePets();
 
 const props = defineProps<{ check: LumpCheckExtended }>();
 const lump = computed(() => lumps.value.find(lump => lump.id === props.check.lumpId));
@@ -31,7 +31,7 @@ const removeCheck = () => {
 
 <template>
     <div
-        :class="{ 'card border border-border p-0 w-13 relative overflow-hidden': true, 'opacity-40 animate-pulse': savingLogIds.has(check.id) }">
+        :class="{ 'card border border-border p-0 w-13 relative overflow-hidden': true, 'opacity-40 animate-pulse': savingCareIds.has(check.id) }">
         <div
             class="w-full bg-picture-placeholder border-b border-border-light h-6 flex justify-center items-center overflow-hidden">
             <img v-if="check.pictures?.length" :src="check.pictures[0]" class="w-full object-cover">

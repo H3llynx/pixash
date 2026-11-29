@@ -15,7 +15,7 @@ const checkedLump = ref<LumpExtended | null>(null);
 const selectedCheck = ref<LumpCheckExtended | null>(null);
 
 export const useLumpCheck = () => {
-    const { logs, savingLogIds, deleteSelectedLog, updateSelectedLog, careError } = usePets();
+    const { logs, deleteSelectedLog, updateSelectedLog, careError } = usePets();
     const { show } = useToast();
     const { t } = useI18n();
 
@@ -136,24 +136,18 @@ export const useLumpCheck = () => {
     };
 
     const deleteCheck = async (log: LumpCheckExtended) => {
-        savingLogIds.add(log.id);
         try {
             await deleteSelectedLog(log);
         } catch (e) {
             show({ type: "error", title: t("toast.error.genericTitle"), message: careError.value || "" });
-        } finally {
-            savingLogIds.delete(log.id);
         }
     };
 
     const updateCheck = async (log: LumpCheckExtended, updatedLog: LumpCheckRecord) => {
-        savingLogIds.add(log.id);
         try {
             await updateSelectedLog(log, updatedLog);
         } catch (e) {
             show({ type: "error", title: t("toast.error.genericTitle"), message: careError.value || "" });
-        } finally {
-            savingLogIds.delete(log.id);
         }
     };
 

@@ -15,7 +15,7 @@ import { showAntiparasites } from '../../utils.ts';
 import EventIcon from './EventIcon.vue';
 import TypeTag from './TypeTag.vue';
 
-const { careLoading, vets, pets, deleteSelectedLog, careError, selectedPetCare } = usePets();
+const { vets, pets, deleteSelectedLog, careError, savingCareIds } = usePets();
 const { t } = useI18n();
 const { useEventData, handleEventClick } = useEvents();
 const { open } = useDialog();
@@ -39,7 +39,6 @@ const weight = computed(() => {
 });
 const deleteWeightLog = () => {
     if (!pet) return;
-    selectedPetCare.value = props.event;
     open({
         title: t("dialog.deleteWeight.title", { name: pet.value?.name }),
         message: t("dialog.deleteGenericMsg"),
@@ -62,7 +61,7 @@ const deleteWeightLog = () => {
 
 <template>
     <div :class="{
-        'animate-pulse': careLoading && selectedPetCare?.id === event.id,
+        'animate-pulse': savingCareIds.has(event.id),
         'rounded-xl border border-border gap-0.5 flex justify-between items-start text-left p-0.25 w-full bg-bg-2': true
     }">
         <div class="flex gap-0.5 w-full min-w-0 h-full px-0.5 py-1">
