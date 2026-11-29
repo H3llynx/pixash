@@ -663,6 +663,9 @@ export default {
         deleteRecord: {
             title: "¿Eliminar el registro de {title} de {name}?",
         },
+        deleteWeight: {
+            title: "¿Eliminar el registro de peso de {name}?",
+        },
         deleteVisit: {
             title: "¿Eliminar visita veterinaria?"
         },

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
+import { onBeforeRouteLeave } from 'vue-router';
 import Header from '../components/Header.vue';
 import HistorySkeleton from '../components/loading/HistorySkeleton.vue';
 import EventList from '../features/care/components/events/EventList.vue';
@@ -9,10 +10,13 @@ import { useHistory } from '../features/care/composables/useHistory.ts';
 import PetSelector from '../features/pets/components/PetSelector.vue';
 import { usePets } from '../features/pets/composables/usePets';
 
-const { loading, hasPets } = usePets();
+const { loading, hasPets, resetPetActions } = usePets();
 const { filteredPetHistory, finishedTreatments } = useHistory();
 const { t } = useI18n();
 
+onBeforeRouteLeave(() => {
+    resetPetActions();
+});
 </script>
 
 <template>

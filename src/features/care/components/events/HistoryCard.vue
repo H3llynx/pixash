@@ -1,25 +1,29 @@
 <script setup lang="ts">
-import { Check, Ellipsis, MapPinned, Weight } from '@lucide/vue';
+import { Check, Ellipsis, MapPinned, Weight, X } from '@lucide/vue';
 import { computed, toRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import Button from '../../../../components/Button.vue';
 import Loading from '../../../../components/loading/Loading.vue';
+import { useDialog } from '../../../../composables/useDialog.ts';
+import { useToast } from '../../../../composables/useToast.ts';
 import { tsToDate } from '../../../../utils.ts';
 import { usePets } from '../../../pets/composables/usePets.ts';
 import { prefersKg } from '../../../pets/utils.ts';
 import { useEvents } from '../../composables/useEvents.ts';
-import type { PetEvent } from '../../types.ts';
+import type { PetEvent, WeightLogExtended } from '../../types.ts';
 import { showAntiparasites } from '../../utils.ts';
 import EventIcon from './EventIcon.vue';
 import TypeTag from './TypeTag.vue';
 
-const { careLoading, vets, pets } = usePets();
+const { careLoading, vets, pets, deleteSelectedLog, careError, selectedPetCare } = usePets();
 const { t } = useI18n();
-const { useEventData, selectedEvent, handleEventClick } = useEvents();
+const { useEventData, handleEventClick } = useEvents();
+const { open } = useDialog();
+const { show } = useToast();
 
 const props = defineProps<{ event: PetEvent }>();
 
-const { vet, title } = useEventData(toRef(props, "event"));
+const { vet, title, pet } = useEventData(toRef(props, "event"));
 const date = computed(() => {
     if (props.event.givenAt) return props.event.givenAt;
     else return props.event.ts
@@ -33,11 +37,32 @@ const weight = computed(() => {
         return `${Math.round(props.event.weight * unitFactor * 100) / 100} ${unit}`
     };
 });
+const deleteWeightLog = () => {
+    if (!pet) return;
+    selectedPetCare.value = props.event;
+    open({
+        title: t("dialog.deleteWeight.title", { name: pet.value?.name }),
+        message: t("dialog.deleteGenericMsg"),
+        isDelete: true,
+        onConfirm: async () => {
+            try {
+                await deleteSelectedLog(props.event as WeightLogExtended)
+                show({
+                    type: "success",
+                    title: t("toast.success.title.generic"),
+                    message: t("toast.success.message.eventDeleted", { name: pet.value?.name, title: title.value }),
+                });
+            } catch (error) {
+                show({ type: "error", title: t("toast.error.genericTitle"), message: careError.value || "" });
+            }
+        }
+    });
+};
 </script>
 
 <template>
     <div :class="{
-        'animate-pulse': careLoading && selectedEvent?.id === event.id,
+        'animate-pulse': careLoading && selectedPetCare?.id === event.id,
         'rounded-xl border border-border gap-0.5 flex justify-between items-start text-left p-0.25 w-full bg-bg-2': true
     }">
         <div class="flex gap-0.5 w-full min-w-0 h-full px-0.5 py-1">
@@ -73,6 +98,9 @@ const weight = computed(() => {
         <Button v-if="event.type !== 'weight'" variant="ghost" size="min" :aria-label="t('common.button.edit')"
             @click="handleEventClick(event)">
             <Ellipsis :size="18" />
+        </Button>
+        <Button v-else variant="ghost" size="min" :aria-label="t('common.button.delete')" @click="deleteWeightLog">
+            <X :size="18" />
         </Button>
     </div>
 </template>

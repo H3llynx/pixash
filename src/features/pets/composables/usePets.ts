@@ -67,6 +67,7 @@ const {
   addNewLump,
   updateSelectedLump,
   deleteSelectedLump,
+  selectedPetCare
 } = useCare(pets);
 
 const hasVets = computed(() => vets.value.length > 0);
@@ -339,6 +340,7 @@ export const usePets = () => {
     lumps,
     addNewLump,
     updateSelectedLump,
-    deleteSelectedLump
+    deleteSelectedLump,
+    selectedPetCare
   };
 };

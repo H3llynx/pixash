@@ -662,6 +662,9 @@ export default {
         deleteRecord: {
             title: "Supprimer l’enregistrement {title} de {name} ?",
         },
+        deleteWeight: {
+            title: "Supprimer le relevé de poids de {name}",
+        },
         deleteVisit: {
             title: "Supprimer la visite ?"
         },

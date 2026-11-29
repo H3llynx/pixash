@@ -9,12 +9,11 @@ import { getLogIcon, getTreatmentBackground, showVaccines } from "../utils";
 const selectedDate = ref<string | null>(null);
 const currentMonth = ref<Date>(new Date());
 const currentMonthName = ref<string | null>(null);
-const selectedEvent = ref<PetEvent | null>(null);
 const nextDueModalOpen = ref<boolean>(false);
 const nextDueModalEvent = ref<PetEvent | null>(null)
 
 export const useEvents = () => {
-    const { vaccines, pets, vetVisits, treatments, logs, vets, selectedPet, isForSpecificPet, selectVaccine, selectVisit, selectLog } = usePets();
+    const { vaccines, pets, vetVisits, treatments, logs, vets, selectedPet, isForSpecificPet, selectVaccine, selectVisit, selectLog, selectedPetCare } = usePets();
     const { t } = useI18n();
 
     const calendarEvents = computed(() => [
@@ -133,7 +132,7 @@ export const useEvents = () => {
             const log = logs.value.find(l => l.id === event.id) as LogExtended;
             selectLog(log);
         }
-        selectedEvent.value = event;
+        selectedPetCare.value = event;
     };
 
     const openNextDueModal = (event: PetEvent) => {
@@ -151,7 +150,6 @@ export const useEvents = () => {
         petUpcomingEvents,
         useEventData,
         handleEventClick,
-        selectedEvent,
         nextDueModalOpen,
         nextDueModalEvent,
         openNextDueModal

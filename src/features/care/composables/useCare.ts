@@ -4,7 +4,7 @@ import { addLog, addLump, addTreatment, addVaccine, addVet, addVetVisit, deleteL
 import { resetState } from "../../../utils";
 import type { PetExtended } from "../../pets/types";
 import { useAuth } from "../../user/composables/useAuth";
-import type { Log, LogExtended, LumpExtended, LumpRecord, TreatmentExtended, TreatmentRecord, VaccineExtended, VaccineRecord, Vet, VetExtended, VisitExtended, VisitRecord } from "../types";
+import type { Log, LogExtended, LumpExtended, LumpRecord, PetEvent, TreatmentExtended, TreatmentRecord, VaccineExtended, VaccineRecord, Vet, VetExtended, VisitExtended, VisitRecord } from "../types";
 import { getCurrentWeight, getNextAntiparasitic, getNextVaccine, getNextVisit } from "../utils";
 
 export const useCare = (pets: Ref<PetExtended[]>) => {
@@ -38,6 +38,7 @@ export const useCare = (pets: Ref<PetExtended[]>) => {
     const isUpdatingVet = ref<boolean>(false);
     const savingLogIds = reactive(new Set<string>());
     const savingNewLog = ref<boolean>(false);
+    const selectedPetCare = ref<PetEvent | null>(null);
 
     const vaccines = computed(() => pets.value.flatMap(pet => pet.vaccines || []));
     const vetVisits = computed(() => pets.value.flatMap(pet => pet.vetVisits || []));
@@ -93,6 +94,7 @@ export const useCare = (pets: Ref<PetExtended[]>) => {
         selectVisit(null);
         selectLump(null);
         selectTreatment(null);
+        selectedPetCare.value = null;
     };
 
     const handleHealthAction = async <T>(
@@ -114,6 +116,7 @@ export const useCare = (pets: Ref<PetExtended[]>) => {
             console.error(e)
             throw e;
         } finally {
+            if (selectedPetCare.value) selectedPetCare.value = null;
             if (onFinal) onFinal();
         }
     };
@@ -406,5 +409,6 @@ export const useCare = (pets: Ref<PetExtended[]>) => {
         addNewLump,
         updateSelectedLump,
         deleteSelectedLump,
+        selectedPetCare
     };
 };
