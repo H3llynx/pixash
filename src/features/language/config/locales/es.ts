@@ -199,7 +199,7 @@ export default {
             addPet: "Añadir una mascota",
             editPet: "Editar {name}",
             log: "Registrar cuidado",
-            otherLog: "Registro de {subtype}",
+            otherLog: "{subtype}",
         },
         addFirstPet: "Aún no has añadido ninguna mascota.",
         cta: {
