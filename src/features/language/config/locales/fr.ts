@@ -612,6 +612,10 @@ export default {
         },
         noUpcomingVisit: "Aucune visite vétérinaire prévue.",
         noEventText: "Aucun soin programmé.",
+        ics: {
+            title: "Ajouter à un calendrier externe",
+            download: "Télécharger le fichier .ics"
+        }
     },
     toast: {
         dismiss: "Ignorer la notification",

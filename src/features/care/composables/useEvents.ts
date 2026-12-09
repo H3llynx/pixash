@@ -2,9 +2,8 @@ import { computed, ref, type Ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { tsToDate } from "../../../utils";
 import { usePets } from "../../pets/composables/usePets";
-import { getPetIcon } from "../../pets/utils";
 import type { LogExtended, PetEvent, VaccineExtended, VisitExtended } from "../types";
-import { getLogIcon, getTreatmentBackground, showVaccines } from "../utils";
+import { getEventTitle, getLogIcon, getTreatmentBackground, showVaccines } from "../utils";
 
 const selectedDate = ref<string | null>(null);
 const currentMonth = ref<Date>(new Date());
@@ -23,23 +22,26 @@ export const useEvents = () => {
                 const pet = pets.value.find(pet => pet.id === vaccine.petId)!;
                 const events = [];
                 if (vaccine.givenAt) events.push({
-                    title: `${getPetIcon(pet)} ${showVaccines(vaccine.types, pet)}`,
+                    title: getEventTitle(vaccine, pet),
                     date: tsToDate(vaccine.givenAt, "input"),
                     event: vaccine,
                 });
                 if (vaccine.dueOn) events.push({
-                    title: `${getPetIcon(pet)} ${showVaccines(vaccine.types, pet)}`,
+                    title: getEventTitle(vaccine, pet),
                     date: tsToDate(vaccine.dueOn, "input"),
                     event: vaccine,
                 });
                 return events;
             }),
         ...vetVisits.value.filter(visit => isForSpecificPet(visit.petId))
-            .map(visit => ({
-                title: `${getPetIcon(pets.value.find(pet => pet.id === visit.petId)!)} ${visit.title}`,
-                date: tsToDate(visit.date, "datetime"),
-                event: visit,
-            })),
+            .map(visit => {
+                const pet = pets.value.find(pet => pet.id === visit.petId)!;
+                return {
+                    title: getEventTitle(visit, pet),
+                    date: tsToDate(visit.date, "datetime"),
+                    event: visit,
+                };
+            }),
         ...logs.value
             .filter(log => isForSpecificPet(log.petId))
             .filter(log => log.type === "antiparasite")

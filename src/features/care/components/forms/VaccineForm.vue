@@ -16,6 +16,7 @@ import PetSelector from '../../../pets/components/PetSelector.vue';
 import { usePets } from '../../../pets/composables/usePets.ts';
 import { vaccineFields } from '../../config.ts';
 import { showVaccines } from '../../utils.ts';
+import ButtonArea from './ButtonArea.vue';
 import { useVaccineForm } from './composables/useVaccineForm.ts';
 import VetSelector from './VetSelector.vue';
 
@@ -104,8 +105,7 @@ watch(() => isAddingCare.vaccine, (adding) => {
                                     :maxlength="500" />
                             </label>
                         </div>
-                        <div class="flex gap-1 mt-1 justify-between items-center flex-wrap"
-                            v-if="!selectedVaccine || mode === 'edit'">
+                        <div class="flex gap-1 mt-1 items-center flex-wrap" v-if="mode === 'edit'">
                             <div
                                 class="rounded-full w-3 h-3 bg-border text-3xl flex shrink-0 justify-center items-center">
                                 <PetIcon :pet="selectedPet!" />
@@ -123,19 +123,9 @@ watch(() => isAddingCare.vaccine, (adding) => {
                                     }}
                                 </p>
                             </div>
-                            <div class="flex gap-0.5 flex-col-reverse md:flex-row shrink-0 w-full sm:w-max">
-                                <Button type="button" v-if="selectedVaccine && mode === 'edit'" variant="secondary"
-                                    size="sm" :disabled="loading" @click="mode = 'view'">
-                                    {{ t("common.button.cancel") }}
-                                </Button>
-                                <Button size="sm" :disabled="loading">{{ t("health.cta.saveVaccine")
-                                }}</Button>
-                            </div>
                         </div>
-                        <Button v-if="selectedVaccine && mode === 'view'" size="sm" class="mt-1 md:ml-auto"
-                            @click="mode = 'edit'">
-                            {{ t("health.title.editVaccine") }}
-                        </Button>
+                        <ButtonArea v-model="mode" :loading="loading" :selectedCare="selectedVaccine"
+                            :customCta="t('health.cta.saveVaccine')" />
                     </div>
                 </form>
             </div>

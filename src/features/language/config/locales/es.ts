@@ -612,7 +612,11 @@ export default {
             weight: "Peso"
         },
         noUpcomingVisit: "No hay ninguna visita al veterinario programada.",
-        noEventText: "No hay citas ni cuidados programados."
+        noEventText: "No hay citas ni cuidados programados.",
+        ics: {
+            title: "Añadir a calendario externo",
+            download: "Descargar archivo .ics"
+        }
     },
     toast: {
         dismiss: "Descartar notificación",

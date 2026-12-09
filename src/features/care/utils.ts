@@ -3,8 +3,9 @@ import { tsToDay } from "../../utils";
 import { i18n } from "../language/config/i18n";
 import { catBodyRegions, dogBodyRegions, SPECIES } from "../pets/config";
 import type { PetExtended } from "../pets/types";
+import { getPetIcon } from "../pets/utils";
 import { ANTIPARASITE_TYPES, LOG_SUBTYPES, MED_FREQUENCY, PARASITES, TREATMENTCOLORS, VACCINE_TYPES } from "./config";
-import type { AntiparasiteLogExtended, AntiparasiteTypes, BodyRegion, LogExtended, LumpCheckExtended, LumpExtended, MedicineDb, OtherLogExtended, TreatmentExtended, VaccineExtended, VaccineTypes, VetExtended, VisitExtended, WeightLogExtended } from "./types";
+import type { AntiparasiteLogExtended, AntiparasiteTypes, BodyRegion, LogExtended, LumpCheckExtended, LumpExtended, MedicineDb, OtherLogExtended, PetEvent, TreatmentExtended, VaccineExtended, VaccineTypes, VetExtended, VisitExtended, WeightLogExtended } from "./types";
 
 export const getVaccineTypes = (species: typeof SPECIES[number]["id"] | "default") => {
     if (!species) return;
@@ -15,6 +16,18 @@ export const getVaccineTypes = (species: typeof SPECIES[number]["id"] | "default
 export const getNextVaccine = (vaccines: VaccineExtended[]) => vaccines
     .filter(vaccine => vaccine.dueOn)
     .sort((a, b) => tsToDay(a.dueOn) - tsToDay(b.dueOn))[0] ?? null;
+
+export const showVaccines = (vaccineType: VaccineTypes["id"][], pet: PetExtended) => {
+    const t = i18n.global.t;
+    const vaccines = getVaccineTypes(pet.species);
+    if (!vaccines) return;
+    const labels: string[] = [];
+    vaccineType.forEach(type => {
+        const vaccine = vaccines.find(t => t.id === type);
+        if (vaccine) labels.push(vaccine.label);
+    })
+    return labels.map(l => t(l)).join(" + ");
+};
 
 export const getNextVisit = (visits: VisitExtended[]) => {
     const today = new Date();
@@ -29,18 +42,6 @@ export const getNextAntiparasitic = (logs: LogExtended[]) => {
     return (
         [...antiparasiticDue].sort((a, b) => tsToDay(a.dueOn!) - tsToDay(b.dueOn!),)[0] ?? null
     );
-};
-
-export const showVaccines = (vaccineType: VaccineTypes["id"][], pet: PetExtended) => {
-    const t = i18n.global.t;
-    const vaccines = getVaccineTypes(pet.species);
-    if (!vaccines) return;
-    const labels: string[] = [];
-    vaccineType.forEach(type => {
-        const vaccine = vaccines.find(t => t.id === type);
-        if (vaccine) labels.push(vaccine.label);
-    })
-    return labels.map(l => t(l)).join(" + ");
 };
 
 export const getAntiparasites = (species: typeof SPECIES[number]["id"] | "default") => {
@@ -65,13 +66,6 @@ export const showAntiparasites = (treated: AntiparasiteTypes["id"][], asList?: b
 export const getCurrentWeight = (logs: LogExtended[]) => {
     const weightLogs = logs.filter(log => log.type === "weight") as WeightLogExtended[];
     return [...weightLogs].sort((a, b) => b.measuredAt.seconds - a.measuredAt.seconds).at(0)?.weight ?? undefined;
-};
-
-export const getLogTs = (log: LogExtended) => {
-    if (log.type === "antiparasite") return log.givenAt!;
-    else if (log.type === "weight") return log.measuredAt;
-    else if (log.type === "other") return log.date;
-    return;
 };
 
 export const getTreatmentEndDate = (medication: MedicineDb[]): Timestamp | null => {
@@ -136,16 +130,6 @@ export const checkOverlapsMonth = (startDate: Timestamp, endDate: Timestamp | un
     return treatmentStart <= monthEnd && treatmentEnd >= monthStart;
 };
 
-export const getLogIcon = (log: OtherLogExtended) => {
-    if (!log) return;
-    return LOG_SUBTYPES.find(s => s.id === log.subtype)?.icon;
-}
-
-export const fromMm = (mm: number, unit: "cm" | "mm") =>
-    unit === "cm" ? Math.round((mm / 10) * 100) / 100 : mm;
-
-export const toMm = (value: number, unit: "cm" | "mm") => unit === "cm" ? value * 10 : value;
-
 export const getNearestBodyRegion = (
     species: "dog" | "cat",
     x: number,
@@ -184,10 +168,39 @@ export const handleCall = (vet: VetExtended) => {
     window.location.href = `tel:${vet.phone.replace(/\s/g, "")}`;
 };
 
-export const handleMaps = (vet: VetExtended) => {
+export const getMapLink = (vet: VetExtended) => {
     const address = [vet.name, vet.address1, vet.address2, vet.postCode, vet.city]
+        .map((value) => value?.trim())
         .filter(Boolean)
         .join(', ');
-    const mapsUrl = `https://www.google.com/maps/search/${encodeURIComponent(address)}`;
-    window.open(mapsUrl, '_blank');
+    return `https://www.google.com/maps/search/${encodeURIComponent(address)}`;
+}
+
+export const handleMaps = (vet: VetExtended) => {
+    window.open(getMapLink(vet), "_blank", "noreferrer");
+};
+
+export const getLogIcon = (log: OtherLogExtended) => {
+    if (!log) return;
+    return LOG_SUBTYPES.find(s => s.id === log.subtype)?.icon;
+}
+
+export const getLogTs = (log: LogExtended) => {
+    if (log.type === "antiparasite") return log.givenAt!;
+    else if (log.type === "weight") return log.measuredAt;
+    else if (log.type === "other") return log.date;
+    return;
+};
+
+export const fromMm = (mm: number, unit: "cm" | "mm") =>
+    unit === "cm" ? Math.round((mm / 10) * 100) / 100 : mm;
+
+export const toMm = (value: number, unit: "cm" | "mm") => unit === "cm" ? value * 10 : value;
+
+export const getEventTitle = (event: PetEvent, pet?: PetExtended) => {
+    const t = i18n.global.t;
+    if (event.eventType === "vaccine" && pet) return `${getPetIcon(pet)} ${showVaccines(event.types!, pet!)}`;
+    if (event.eventType === "visit" && pet) return `${getPetIcon(pet)} ${event.title}`;
+    if (event.eventType === "log" && event.type === "antiparasite") return `🐛 ${t("events.antiparasitics")}`;
+    return event.title;
 };

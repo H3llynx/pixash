@@ -614,7 +614,11 @@ export default {
             weight: "Weight"
         },
         noUpcomingVisit: "No vet visit scheduled.",
-        noEventText: "No upcoming care scheduled."
+        noEventText: "No upcoming care scheduled.",
+        ics: {
+            title: "Add to external calendar",
+            download: "Download .ics file"
+        }
     },
     toast: {
         dismiss: "Dismiss notification",

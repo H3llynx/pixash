@@ -13,7 +13,9 @@ import { todayAsInput } from '../../../../utils.ts';
 import PetIcon from '../../../pets/components/PetIcon.vue';
 import PetSelector from '../../../pets/components/PetSelector.vue';
 import { usePets } from '../../../pets/composables/usePets.ts';
+import { useUserCalendar } from '../../composables/useUserCalendar.ts';
 import { antiparasiteFields } from '../../config.ts';
+import type { PetEvent } from '../../types.ts';
 import ButtonArea from './ButtonArea.vue';
 import { useAntiparasiticForm } from './composables/useAntiparasiticForm.ts';
 import LogSuccess from './LogSuccess.vue';
@@ -25,6 +27,7 @@ const { mode, isReadonly } = useFormMode();
 provide('readonly', isReadonly);
 
 const { treated, notGiven, givenDate, dueDate, notes } = antiparasiteFields;
+const { buildAndDownloadIcs } = useUserCalendar();
 
 watch(() => isAddingCare.antiparasitic, (adding) => {
     if (adding) mode.value = "edit";
@@ -52,10 +55,12 @@ watch(() => mode.value, (mode) => {
                     <h1 v-if="mode === 'edit'">{{ t("health.title.logAntiparasitic") }}</h1>
                     <h1 v-else class="font-medium">{{ selectedPet!.name }} · {{
                         t("health.antiparasitics.form.viewTitle")
-                    }}
+                        }}
                     </h1>
                     <Button v-if="selectedAntiparasiticLog" action="delete"
                         :aria-label="t('health.cta.deleteAntiparasitic')" @click="handleDelete" />
+                    <Button v-if="selectedAntiparasiticLog"
+                        @click="buildAndDownloadIcs(selectedAntiparasiticLog as PetEvent)">Add to calendar</Button>
                 </div>
                 <PetSelector v-if="isAddingCare.antiparasitic" stacked />
                 <form @submit.prevent="handleSubmit" class="mt-1">
