@@ -20,7 +20,7 @@ import PetSelector from '../../../pets/components/PetSelector.vue';
 import { usePets } from '../../../pets/composables/usePets.ts';
 import { useEvents } from '../../composables/useEvents.ts';
 import { logFields } from '../../config.ts';
-import type { Log, LogExtended, OtherLogExtended } from '../../types.ts';
+import type { Log, OtherLogExtended } from '../../types.ts';
 import ButtonArea from './ButtonArea.vue';
 
 const { selectedPet, deleteSelectedLog, careError, isAddingCare, selectLog, selectedOtherLog, addNewLog, updateSelectedLog } = usePets();
@@ -172,7 +172,7 @@ watch(() => formData.pictures, (pictures) => {
                         subtype:
                             t(`pet.logs.${selectedOtherLog!.subtype}`)
                     })
-                        }}
+                    }}
                     </h1>
                     <Button v-if="selectedOtherLog" action="delete" :aria-label="t('common.button.delete')"
                         @click="handleDelete" />
@@ -220,7 +220,7 @@ watch(() => formData.pictures, (pictures) => {
                                 :readonly="!!selectedOtherLog && mode === 'view'" :placeholder="t(notes.placeholder)"
                                 :maxLength="500" />
                         </label>
-                        <ButtonArea v-model="mode" :loading="loading" :selectedCare="(selectedOtherLog as LogExtended)"
+                        <ButtonArea v-model="mode" :loading="loading" :selectedCare="selectedOtherLog"
                             :customCta="t('pet.cta.saveLog', { subtype: t(`pet.logs.${formData.subtype}`).toLowerCase() })" />
                     </div>
                 </form>

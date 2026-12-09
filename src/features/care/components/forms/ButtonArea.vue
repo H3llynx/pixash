@@ -4,14 +4,13 @@ import { useI18n } from 'vue-i18n';
 import Button from '../../../../components/Button.vue';
 import { useMedia } from '../../../../composables/useMedia.ts';
 import { useUserCalendar } from '../../composables/useUserCalendar.ts';
-import type { PetEvent } from '../../types.ts';
 
 const { buildAndDownloadIcs } = useUserCalendar();
 const { t } = useI18n();
 const { isMd } = useMedia();
 
 defineProps<{
-    selectedCare: PetEvent | null;
+    selectedCare: any;
     loading: boolean;
     customCta: string;
 }>();
