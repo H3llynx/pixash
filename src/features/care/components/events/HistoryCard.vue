@@ -62,7 +62,7 @@ const deleteWeightLog = () => {
 <template>
     <div :class="{
         'animate-pulse': savingCareIds.has(event.id),
-        'rounded-xl border border-border gap-0.5 flex justify-between items-start text-left p-0.25 w-full bg-bg-2': true
+        'element rounded-xl border border-border gap-0.5 flex justify-between items-start text-left p-0.25 w-full bg-bg-2': true
     }">
         <div class="flex gap-0.5 w-full min-w-0 h-full px-0.5 py-1">
             <EventIcon :event="event" />

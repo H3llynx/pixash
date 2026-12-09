@@ -30,7 +30,7 @@ onBeforeRouteLeave(() => {
       <NextDue v-if="isLg" />
     </div>
     <div class="flex flex-col gap-2 lg:lg-grid">
-      <div class="flex flex-col gap-2 md:pb-3">
+      <div class="flex flex-col gap-2 lg:pb-3">
         <PetProfile />
         <LumpMonitoring />
       </div>

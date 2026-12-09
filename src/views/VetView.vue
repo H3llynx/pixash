@@ -67,8 +67,8 @@ onBeforeRouteLeave(() => {
             <ActiveTreatments viewAll />
             <TreatmentList v-if="filteredScheduledTreatments" :treatments="filteredScheduledTreatments"
                 :title="t('health.treatment.scheduledTreatments')" />
-            <AddButton vet />
         </section>
+        <AddButton vet />
     </main>
     <VetForm />
 </template>
