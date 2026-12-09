@@ -24,7 +24,7 @@ const date = computed(() => props.event.dueOn ?? props.event.date ?? props.event
 <template>
     <div tabindex="0" role="button" :class="{
         'animate-pulse': savingCareIds?.has(event.id),
-        'card border border-border bg-bg-rgba default-transition hover:scale-105 hover:bg-bg-2 cursor-pointer flex-row md:max-w-md gap-1.5 justify-between': true
+        'card border border-border bg-bg-rgba default-transition hover:scale-105 hover:bg-bg-2 cursor-pointer flex-row md:max-w-lg gap-1.5 justify-between': true
     }" @click="handleEventClick(event)" @keydown.enter="handleEventClick(event)">
         <div class="flex gap-0.5 w-full min-w-0 h-full">
             <EventIcon :event="event" />
