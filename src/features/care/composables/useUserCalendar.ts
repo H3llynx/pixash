@@ -2,7 +2,7 @@ import { tsToDate } from "../../../utils";
 import { i18n } from "../../language/config/i18n";
 import { usePets } from "../../pets/composables/usePets";
 import type { PetEvent } from "../types";
-import { getEventTitle, getMapLink } from "../utils";
+import { escapeText, getEventTitle, getMapLink } from "../utils";
 
 export const useUserCalendar = () => {
     const { pets, vets } = usePets();
@@ -17,13 +17,6 @@ export const useUserCalendar = () => {
         uid: string;
         stamp: string;
     };
-
-    const escapeIcsText = (value: string) =>
-        value
-            .replace(/\\/g, "\\\\")
-            .replace(/;/g, "\\;")
-            .replace(/,/g, "\\,")
-            .replace(/\r?\n/g, "\\n");
 
     const toICSDateTime = (date: Date) => {
         const pad = (n: number) => String(n).padStart(2, "0");
@@ -47,8 +40,8 @@ export const useUserCalendar = () => {
             `DTSTART:${toICSDateTime(start)}`,
             `DTEND:${toICSDateTime(end)}`,
             `SUMMARY:${title}`,
-            notes && `DESCRIPTION:${escapeIcsText(notes)}`,
-            location && `LOCATION:${escapeIcsText(location)}`,
+            notes && `DESCRIPTION:${escapeText(notes)}`,
+            location && `LOCATION:${escapeText(location)}`,
             url && `URL:${url}`,
             "BEGIN:VALARM",
             "ACTION:DISPLAY",
@@ -72,8 +65,8 @@ export const useUserCalendar = () => {
             `DTSTART;VALUE=DATE:${date.replaceAll("-", "")}`,
             `DTEND;VALUE=DATE:${end}`,
             `SUMMARY:${title}`,
-            notes && `DESCRIPTION:${escapeIcsText(notes)}`,
-            location && `LOCATION:${escapeIcsText(location)}`,
+            notes && `DESCRIPTION:${escapeText(notes)}`,
+            location && `LOCATION:${escapeText(location)}`,
             url && `URL:${url}`,
             "BEGIN:VALARM",
             "ACTION:DISPLAY",
@@ -119,7 +112,7 @@ export const useUserCalendar = () => {
         const notes = [isVisit && `${t("health.vet.visitForm.vet")}: ${vetName}`, event.notes]
             .filter(Boolean)
             .join("\n");
-        const title = escapeIcsText(`${getEventTitle(event, pet)} · ${pet.name}`);
+        const title = escapeText(`${getEventTitle(event, pet)} · ${pet.name}`);
         const uid = `${event.id}@pixash`;
         const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 

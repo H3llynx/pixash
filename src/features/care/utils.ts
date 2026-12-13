@@ -204,3 +204,10 @@ export const getEventTitle = (event: PetEvent, pet?: PetExtended) => {
     if (event.eventType === "log" && event.type === "antiparasite") return `🐛 ${t("events.antiparasitics")}`;
     return event.title;
 };
+
+export const escapeText = (value: string) =>
+    value
+        .replace(/\\/g, "\\\\")
+        .replace(/;/g, "\\;")
+        .replace(/,/g, "\\,")
+        .replace(/\r?\n/g, "\\n");

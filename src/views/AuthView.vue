@@ -15,7 +15,7 @@ const { t } = useI18n();
     <section class="m-auto max-w-full pb-6 h-full">
         <AuthForm />
     </section>
-    <img :src="SashaPixie" alt="" class="fixed -bottom-5 xl:-bottom-3 my-auto w-full -z-1 h-[60%] object-cover" />
+    <img :src="SashaPixie" alt="" class="fixed bottom-0 md:-bottom-1 my-auto w-full -z-1 min-h-[60%] object-cover" />
     <RouterLink v-if="!isMd" :to="ROUTES.landing"
         class="sticky bottom-0 text-sm bg-accent-softer text-grey-dark w-full text-center p-0.5">
         {{ t("common.text.about") }} 🐾

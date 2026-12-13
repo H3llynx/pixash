@@ -8,7 +8,7 @@ const { t } = useI18n();
 
 <template>
     <div class="fixed inset-0 flex flex-col items-center justify-center text-center gap-3 bg-bg-loading pb-10">
-        <div class="fadein-1">
+        <div class="fadein-1 filter-blur">
             <Paw class="paw" />
         </div>
         <div class="fadein-2">
@@ -17,9 +17,8 @@ const { t } = useI18n();
                 {{ t('landing.hero.h1') }}
             </p>
         </div>
+        <img :src="SashaPixie" alt="" class="z-1 fixed w-full -bottom-1 -z-1 h-[60%] xl:h-auto object-cover" />
     </div>
-    <img :src="SashaPixie" alt=""
-        class="z-1 fixed -bottom-4 xl:-bottom-6.5 w-full -z-1 h-[45%] xl:h-auto object-cover" />
 </template>
 
 <style scoped>
@@ -51,6 +50,12 @@ const { t } = useI18n();
     }
 }
 
+.fadein-1,
+.fadein-2 {
+    position: relative;
+    z-index: 2;
+}
+
 .fadein-1 {
     animation: fadein 0.6s ease-out forwards 0.2s;
     opacity: 0;
@@ -59,6 +64,7 @@ const { t } = useI18n();
 .fadein-2 {
     animation: fadein 0.6s ease-out forwards 0.5s;
     opacity: 0;
+    text-shadow: 3px 0px 9px var(--color-bg);
 }
 
 .paw {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import pixie from '../../assets/pixie-plants.png';
-import sasha from '../../assets/sasha-pirate.png';
+import sasha from '../../assets/sasha-rope.png';
 import { usePets } from '../../features/pets/composables/usePets';
 
 const { selectedPet } = usePets();
