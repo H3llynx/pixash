@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import pixie from '../../assets/pixie-plants.png';
+import pixie from '../../assets/pixie-rolling.png';
 import sasha from '../../assets/sasha-rope.png';
 import { usePets } from '../../features/pets/composables/usePets';
 

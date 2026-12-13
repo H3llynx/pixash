@@ -8,16 +8,16 @@ const { t } = useI18n();
 
 <template>
     <div class="fixed inset-0 flex flex-col items-center justify-center text-center gap-3 bg-bg-loading pb-10">
-        <div class="fadein-1 filter-blur">
+        <div class="fadein-1">
             <Paw class="paw" />
         </div>
-        <div class="fadein-2">
-            <h1 class="text-4xl text-text-softer">Pixash</h1>
+        <div class="fadein-2 filter-blur p-0.5 rounded-xl">
+            <h1 class="text-white text-4xl">Pixash</h1>
             <p class="text-sm leading-3 tracking-wider">
                 {{ t('landing.hero.h1') }}
             </p>
         </div>
-        <img :src="SashaPixie" alt="" class="z-1 fixed w-full -bottom-1 -z-1 h-[60%] xl:h-auto object-cover" />
+        <img :src="SashaPixie" alt="" class="z-1 fixed w-full bottom-0 h-full object-cover" />
     </div>
 </template>
 
@@ -64,7 +64,6 @@ const { t } = useI18n();
 .fadein-2 {
     animation: fadein 0.6s ease-out forwards 0.5s;
     opacity: 0;
-    text-shadow: 3px 0px 9px var(--color-bg);
 }
 
 .paw {
@@ -73,9 +72,5 @@ const { t } = useI18n();
     animation: pawpulse 1.8s ease-in-out infinite;
     transform-origin: center;
     transform-box: fill-box;
-}
-
-img {
-    filter: drop-shadow(0px 16px 60px var(--color-green));
 }
 </style>

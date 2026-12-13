@@ -48,7 +48,7 @@ onUnmounted(() => {
                     }}
                 </RouterLink>
                 <RouterLink v-if="route.path === ROUTES.auth" :to="ROUTES.landing"
-                    class="text-text-secondary mx-1.5 w-max">
+                    class="text-grey-dark mx-1.5 w-max p-0.5 hover:text-text-secondary">
                     {{ t("common.text.about") }}
                 </RouterLink>
             </template>

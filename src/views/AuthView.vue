@@ -12,10 +12,10 @@ const { t } = useI18n();
 
 <template>
     <Header />
-    <section class="m-auto max-w-full pb-6 h-full">
+    <section class="m-auto max-w-full py-2 bg-bg-rgba-2 rounded-2xl">
         <AuthForm />
     </section>
-    <img :src="SashaPixie" alt="" class="fixed bottom-0 md:-bottom-1 my-auto w-full -z-1 min-h-[60%] object-cover" />
+    <img :src="SashaPixie" alt="" class="fixed h-full w-full bottom-0 -z-1 object-cover" />
     <RouterLink v-if="!isMd" :to="ROUTES.landing"
         class="sticky bottom-0 text-sm bg-accent-softer text-grey-dark w-full text-center p-0.5">
         {{ t("common.text.about") }} 🐾
@@ -23,7 +23,11 @@ const { t } = useI18n();
 </template>
 
 <style scoped>
-img {
-    filter: drop-shadow(0px 16px 60px var(--color-green));
+:deep(label p) {
+    color: var(--color-text-softer);
+}
+
+:deep(select) {
+    background: var(--color-bg-rgba-2);
 }
 </style>

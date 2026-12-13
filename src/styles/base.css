@@ -12,11 +12,13 @@
   --color-black: #183D35;
   --color-off-white: #F9F9F9;
   --color-white-rgba: rgba(230, 230, 223, 0.45);
+  --color-white-rgba-2: rgba(230, 230, 223, 0.85);
 
   --color-charcoal: #161717;
   --color-charcoal-darker: #141414;
   --color-charcoal-lighter: #202121;
   --color-charcoal-rgba: rgba(24, 26, 25, 0.54);
+  --color-charcoal-rgba-2: rgba(22, 24, 24, 0.82);
 
   --color-grey-light: #E8E5E1;
   --color-grey-light-rgba: rgba(242, 240, 237, 0.56);
@@ -61,6 +63,7 @@
   --color-bg-2: var(--color-off-white);
   --color-bg-3: var(--color-off-white);
   --color-bg-rgba: var(--color-white-rgba);
+  --color-bg-rgba-2: var(--color-white-rgba-2);
 
   --color-text: var(--color-charcoal);
   --color-text-secondary: var(--color-grey-mid);
@@ -99,6 +102,7 @@
   --color-bg-2: var(--color-charcoal-lighter);
   --color-bg-3: var(--color-charcoal-darker);
   --color-bg-rgba: var(--color-charcoal-rgba);
+  --color-bg-rgba-2: var(--color-charcoal-rgba-2);
 
   --color-success-bg: #27500A;
   --color-success-border: #97C459;
