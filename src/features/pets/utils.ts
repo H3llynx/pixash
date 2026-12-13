@@ -1,4 +1,5 @@
 import { STAGE } from "../care/config";
+import { i18n } from "../language/config/i18n";
 import { catBreeds, dogBreeds, SPECIES } from "./config";
 import type { Pet } from "./types";
 
@@ -14,6 +15,7 @@ export const prefersKg = (pet: Pet) => {
 
 export const getAge = (pet: Pet) => {
     if (!pet?.birthDate) return;
+    const t = i18n.global.t;
     const today = new Date();
     const birthDate = new Date(pet.birthDate);
     let years = today.getFullYear() - birthDate.getFullYear();
@@ -26,7 +28,7 @@ export const getAge = (pet: Pet) => {
     if (years >= 1) {
         return {
             stage: STAGE[1].id,
-            text: years === 1 ? "1 year old" : `${years} years old`
+            text: years === 1 ? t("pet.profile.labels.age.oneYearOld") : t("pet.profile.labels.age.yearsOld", { years })
         };
     }
     let months =
@@ -39,12 +41,12 @@ export const getAge = (pet: Pet) => {
     if (months <= 0) {
         return {
             stage: STAGE[0].id,
-            text: "Less than a month old"
+            text: t("pet.profile.labels.age.lessThanMonth")
         }
     };
     return {
         stage: STAGE[0].id,
-        text: months === 1 ? "1 month old" : `${months} months old`
+        text: months === 1 ? t("pet.profile.labels.age.oneMonthOld") : t("pet.profile.labels.age.monthsOld", { months })
     };
 };
 

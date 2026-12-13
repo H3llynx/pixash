@@ -75,7 +75,8 @@ const handleDelete = async () => {
                         ·
                     </span>
                     <span>{{ getAge(selectedPet)?.text }} · </span>
-                    <span class="capitalize">{{ selectedPet.sex }}</span>
+                    <span class="capitalize">{{ selectedPet.sex === "male" ? t("pet.profile.labels.sex.male") :
+                        t("pet.profile.labels.sex.female") }}</span>
                     <span v-if="selectedPet.weight"> · {{ selectedPet.weight * unitFactor }}{{ preferredUnit }}</span>
                 </div>
                 <div class="flex gap-0.5">

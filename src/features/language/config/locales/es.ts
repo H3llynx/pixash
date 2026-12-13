@@ -210,9 +210,20 @@ export default {
         },
         profile: {
             labels: {
+                sex: {
+                    male: "macho",
+                    female: "hembra",
+                },
                 sterilized: {
                     male: "Castrado",
                     female: "Esterilizada"
+                },
+                age: {
+                    oneYearOld: "1 año",
+                    yearsOld: "{years} años",
+                    oneMonthOld: "1 mes",
+                    monthsOld: "{months} meses",
+                    lessThanMonth: "Menos de un mes"
                 },
                 weight: "Peso",
                 microchipped: "Con microchip",
@@ -327,10 +338,6 @@ export default {
             },
             unknown: "Raza desconocida",
             mixed: "Raza mixta",
-        },
-        sex: {
-            male: "macho",
-            female: "hembra",
         },
         insurance: {
             company: "Compañía de seguros",

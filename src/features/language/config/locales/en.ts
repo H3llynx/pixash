@@ -210,9 +210,20 @@ export default {
         },
         profile: {
             labels: {
+                sex: {
+                    male: "male",
+                    female: "female",
+                },
                 sterilized: {
                     male: "Neutered",
                     female: "Spayed"
+                },
+                age: {
+                    oneYearOld: "1 year old",
+                    yearsOld: "{years} years old",
+                    oneMonthOld: "1 month old",
+                    monthsOld: "{months} months old",
+                    lessThanMonth: "Less than a month old"
                 },
                 weight: "Weight",
                 microchipped: "Microchipped",
@@ -327,10 +338,6 @@ export default {
             },
             unknown: "Unknown",
             mixed: "Mixed breed"
-        },
-        sex: {
-            male: "male",
-            female: "female",
         },
         insurance: {
             company: "Insurance company",

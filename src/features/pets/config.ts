@@ -111,7 +111,7 @@ export const petFields = {
     sex: {
         id: "pet-sex",
         label: "pet.form.sex",
-        options: [{ id: "male", label: "pet.sex.male" }, { id: "female", label: "pet.sex.female" }],
+        options: [{ id: "male", label: "pet.profile.labels.sex.male" }, { id: "female", label: "pet.profile.labels.sex.female" }],
     },
     sterilized: {
         id: "pet-sterilized",

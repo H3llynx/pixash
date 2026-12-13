@@ -209,9 +209,20 @@ export default {
         },
         profile: {
             labels: {
+                sex: {
+                    male: "mâle",
+                    female: "femelle",
+                },
                 sterilized: {
                     male: "Castré",
                     female: "Stérilisée"
+                },
+                age: {
+                    oneYearOld: "1 an",
+                    yearsOld: "{years} ans",
+                    oneMonthOld: "1 mois",
+                    monthsOld: "{months} mois",
+                    lessThanMonth: "Moins d'un mois"
                 },
                 weight: "Poids",
                 microchipped: "Puce électronique",
@@ -326,10 +337,6 @@ export default {
             },
             unknown: "Race inconnue",
             mixed: "Race croisée",
-        },
-        sex: {
-            male: "mâle",
-            female: "femelle",
         },
         insurance: {
             company: "Compagnie d’assurance",
