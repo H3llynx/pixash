@@ -9,6 +9,7 @@ export default {
             edit: "Modifier",
             clear: "Effacer",
             delete: "Supprimer",
+            share: "Partager",
             back: "Retour",
             next: "Suivant",
             add: "Ajouter",

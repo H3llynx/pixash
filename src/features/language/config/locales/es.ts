@@ -10,6 +10,7 @@ export default {
             edit: "Editar",
             clear: "Borrar",
             delete: "Eliminar",
+            share: "Compartir",
             back: "Atrás",
             next: "Siguiente",
             add: "Añadir",

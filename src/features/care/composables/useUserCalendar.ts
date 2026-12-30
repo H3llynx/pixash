@@ -2,7 +2,7 @@ import { tsToDate } from "../../../utils";
 import { i18n } from "../../language/config/i18n";
 import { usePets } from "../../pets/composables/usePets";
 import type { PetEvent } from "../types";
-import { escapeText, getEventTitle, getMapLink } from "../utils";
+import { downloadFile, escapeText, getEventTitle, getMapLink, slugify } from "../utils";
 
 export const useUserCalendar = () => {
     const { pets, vets } = usePets();
@@ -39,13 +39,13 @@ export const useUserCalendar = () => {
             `DTSTAMP:${stamp}`,
             `DTSTART:${toICSDateTime(start)}`,
             `DTEND:${toICSDateTime(end)}`,
-            `SUMMARY:${title}`,
+            `SUMMARY:${escapeText(title)}`,
             notes && `DESCRIPTION:${escapeText(notes)}`,
             location && `LOCATION:${escapeText(location)}`,
             url && `URL:${url}`,
             "BEGIN:VALARM",
             "ACTION:DISPLAY",
-            `DESCRIPTION:${title}`,
+            `DESCRIPTION:${escapeText(title)}`,
             "TRIGGER:-PT1H",
             "END:VALARM",
             "END:VEVENT",
@@ -64,34 +64,17 @@ export const useUserCalendar = () => {
             `DTSTAMP:${stamp}`,
             `DTSTART;VALUE=DATE:${date.replaceAll("-", "")}`,
             `DTEND;VALUE=DATE:${end}`,
-            `SUMMARY:${title}`,
+            `SUMMARY:${escapeText(title)}`,
             notes && `DESCRIPTION:${escapeText(notes)}`,
             location && `LOCATION:${escapeText(location)}`,
             url && `URL:${url}`,
             "BEGIN:VALARM",
             "ACTION:DISPLAY",
-            `DESCRIPTION:${title}`,
+            `DESCRIPTION:${escapeText(title)}`,
             `TRIGGER:PT9H`,
             "END:VALARM",
             "END:VEVENT",
         ].filter(Boolean);
-    };
-
-    const downloadIcs = (ics: string) => {
-        const blob = new Blob([ics], {
-            type: "text/calendar;charset=utf-8",
-        });
-
-        const url = URL.createObjectURL(blob);
-        const link = Object.assign(document.createElement("a"), {
-            href: url,
-            download: "event.ics",
-        });
-
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        URL.revokeObjectURL(url);
     };
 
     const buildAndDownloadIcs = (event: PetEvent) => {
@@ -112,7 +95,7 @@ export const useUserCalendar = () => {
         const notes = [isVisit && `${t("health.vet.visitForm.vet")}: ${vetName}`, event.notes]
             .filter(Boolean)
             .join("\n");
-        const title = escapeText(`${getEventTitle(event, pet)} · ${pet.name}`);
+        const title = `${getEventTitle(event, pet)} · ${pet.name}`;
         const uid = `${event.id}@pixash`;
         const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 
@@ -128,7 +111,11 @@ export const useUserCalendar = () => {
             "END:VCALENDAR",
         ].join("\r\n");
 
-        downloadIcs(ics);
+        downloadFile(
+            new File([ics], `${slugify(title)}.ics`, {
+                type: "text/calendar;charset=utf-8",
+            }),
+        );
     };
 
     return {

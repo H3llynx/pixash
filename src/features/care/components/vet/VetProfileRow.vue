@@ -21,7 +21,7 @@ const handleMail = () => {
 
 <template>
     <div class="profile-row">
-        <span>{{ t("vet.label." + data) }}</span>
+        <span class="shrink-0">{{ t("vet.label." + data) }}</span>
         <template v-if="data === 'email'">
             <Button v-if="vet[data]" variant="ghost" size="xs" class="truncate" @click="handleMail"
                 :aria-label="t('vet.cta.email', { name: vet.name })">

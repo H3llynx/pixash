@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { BriefcaseMedical, ChevronLeft, ChevronRight, NotebookPen } from '@lucide/vue';
+import { BriefcaseMedical, ChevronLeft, ChevronRight, NotebookPen, Share } from '@lucide/vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import Button from '../../../../components/Button.vue';
 import { resetState } from '../../../../utils.ts';
 import PetTag from '../../../pets/components/PetTag.vue';
 import { usePets } from '../../../pets/composables/usePets.ts';
+import { useShareVet } from '../../composables/useShareVet.ts';
 import type { VetExtended } from '../../types.ts';
 import { handleMaps } from '../../utils.ts';
 import VetNotes from './VetNotes.vue';
@@ -14,6 +15,7 @@ import VetTypeTag from './VetTypeTag.vue';
 
 const { pets, selectPet, isAddingCare, selectedVet, isUpdatingVet } = usePets();
 const { t } = useI18n();
+const { shareVet } = useShareVet();
 
 const props = defineProps<{
     vet: VetExtended;
@@ -50,10 +52,16 @@ const handleVetUpdate = () => {
             <div class="rounded-xl w-4 h-4 bg-border text-4xl flex shrink-0 justify-center items-center">
                 <BriefcaseMedical />
             </div>
-            <div class="px-1 text-text-secondary w-full">
+            <div class="pl-1 text-text-secondary w-full">
                 <div class="flex gap-0.5 items-start justify-between">
                     <h1>{{ vet.name }}</h1>
-                    <Button action="edit" @click="handleVetUpdate" :aria-label="t('common.button.edit')" />
+                    <div class="flex gap-0.25">
+                        <Button action="edit" @click="handleVetUpdate" :aria-label="t('common.button.edit')" />
+                        <Button @click="shareVet(vet)" variant="tertiary" size="rounded"
+                            :aria-label="t('common.button.share')">
+                            <Share :size="16" />
+                        </Button>
+                    </div>
                     <div
                         class="opacity-0 pointer-coarse:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 default-transition flex gap-0.25 absolute -top-0.75 right-0">
                         <Button v-if="canMoveEarlier" variant="tertiary" size="rounded"
